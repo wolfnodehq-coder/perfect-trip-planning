@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off the map — PTP</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060F">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  try {
+    var t = localStorage.getItem('ptp-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+</svg>
+
+<main class="notfound">
+  <div class="notfound__glow" aria-hidden="true"></div>
+  <a class="brand" href="./" aria-label="PTP — home">
+    <span class="brand__mark" data-logo></span>
+    <span class="brand__word">PTP<span class="brand__dot">.</span></span>
+  </a>
+  <span class="eyebrow">Error 404</span>
+  <h1 class="display">You've wandered <em>off the map</em>.</h1>
+  <p class="sub">This page doesn't exist — or it's somewhere with no signal. Either way, the itinerary is back this way.</p>
+  <a class="btn btn--primary btn--lg" href="./">
+    Back to the plan
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </a>
+  <p class="notfound__fine">PTP — Your AI travel companion</p>
+</main>
+</body>
+</html>

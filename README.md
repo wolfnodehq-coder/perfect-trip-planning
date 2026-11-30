@@ -1,2 +1,83 @@
-# perfect-trip-planning
-PTP - Your AI-powered travel companion.
+# PTP — Perfect Trip Planning
+
+> **Your AI travel companion.** Tell PTP your vibe, budget and dates. Get a day-by-day plan with routes, bookings and backups — then watch it adapt when real life shows up.
+
+A production-style marketing landing page for PTP. No framework, no build step, no dependencies: hand-written HTML, CSS and vanilla JS. Drop it on any static host.
+
+![PTP landing page](assets/img/og.png)
+
+---
+
+## What's in here
+
+- **Custom design system** — aurora gradients, editorial serif display type, glass surfaces, film grain, light + dark themes.
+- **Animated hero** — line-masked headline reveal, 3D-tilting product mockup, floating stat chips, animated starfield canvas, parallax aurora blobs, dotted flight paths.
+- **Working live demo** — pick Kyoto, Paris or Lisbon and watch the planner "type" a prompt, think, then build a day-by-day itinerary with costs. Day tabs, replay, and a functional ask box.
+- **Six-card bento feature grid** with mouse-follow spotlights and bespoke mini-UI visuals.
+- **Interactive destinations** — six hand-drawn SVG city scenes, category filters, save-to-wishlist hearts.
+- **Proof section** — count-up statistics and a swipeable, auto-playing review carousel.
+- **Pricing** — monthly/yearly toggle with animated price swaps.
+- **FAQ accordion**, waitlist form with validation and success state, toast notifications.
+- **Mobile-first polish** — full-screen menu, sticky mobile CTA that hides over interactive sections, safe-area support, no horizontal overflow.
+- **Accessibility & performance** — skip link, focus traps, ARIA states, keyboard-operable tabs/accordion, `prefers-reduced-motion` support, system-font fallbacks, capped canvas DPR, paused off-screen animation.
+- **SEO** — canonical, Open Graph/Twitter cards with a generated 1200×630 image, JSON-LD, sitemap, robots.
+
+## Run it locally
+
+```bash
+npm run dev
+# → http://localhost:4321
+```
+
+Any static server works (`python -m http.server`, `npx serve`, …). There is no compile step.
+
+## Deploy
+
+The repo ships with a GitHub Pages workflow (`.github/workflows/deploy.yml`).
+
+1. Push to `main`.
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. The next push deploys automatically.
+
+> If you host on a custom domain, update `canonical`, `og:url`, `og:image`, `twitter:image`, `robots.txt` and `sitemap.xml`.
+
+## Project structure
+
+```
+.
+├── index.html                 # the whole page
+├── 404.html                   # styled not-found page
+├── assets/
+│   ├── css/styles.css         # design tokens + all sections
+│   ├── js/app.js              # UI interactions + demo engine
+│   └── img/favicon.svg, og.png
+├── scripts/dev-server.mjs     # zero-dependency preview server
+├── .github/workflows/deploy.yml
+├── robots.txt · sitemap.xml
+└── package.json
+```
+
+## Make it yours
+
+| What | Where |
+| --- | --- |
+| Colours, radii, fonts, spacing | `assets/css/styles.css` → `:root` and `[data-theme="light"]` |
+| Headlines and copy | `index.html` (sections are commented) |
+| Demo itineraries | `assets/js/app.js` → `TRIPS` |
+| Destinations (art + data) | `index.html` → `#destinations`; each card has its own inline SVG |
+| Reviews | `index.html` → `#reviews` |
+| Prices | `index.html` → `#pricing` (`data-monthly` / `data-yearly`) |
+| Links | footer, nav, socials, `mailto:` |
+| Social image | replace `assets/img/og.png` (1200×630) |
+
+### Before going live
+
+This is a **concept landing page**. The numbers, testimonials, press mentions, pricing and the `hello@ptp.travel` address are illustrative. Replace them with real figures and claims before publishing, and wire the waitlist form to your provider (it currently validates and shows a success state locally).
+
+## Browser support
+
+Evergreen Chrome, Edge, Safari and Firefox. Uses `color-mix`-free tokens, `backdrop-filter`, CSS grid, `IntersectionObserver`, `IntersectionObserver`-driven reveals and canvas — all with graceful fallbacks. With JavaScript disabled the page still renders in full (only the preloader is suppressed); the demo simply shows its default Kyoto day.
+
+## License
+
+Private project — all rights reserved.

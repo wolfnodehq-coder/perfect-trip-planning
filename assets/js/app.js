@@ -1,0 +1,863 @@
+/* ============================================================
+   PTP — app.js
+   Core UI: loader, theme, nav, reveals, counters, cursor,
+   canvas, tilt, spotlight, toast, forms.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var debounce = function (fn, ms) {
+    var t;
+    return function () {
+      var args = arguments, self = this;
+      clearTimeout(t);
+      t = setTimeout(function () { fn.apply(self, args); }, ms);
+    };
+  };
+
+  /* ---------- loader ---------- */
+  var loader = $('#loader');
+  var start = performance.now();
+  function dismissLoader() {
+    if (!loader || loader.classList.contains('is-done')) return;
+    loader.classList.add('is-done');
+    setTimeout(function () { if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 800);
+  }
+  window.addEventListener('load', function () {
+    var min = reduce ? 0 : 700;
+    setTimeout(dismissLoader, Math.max(0, min - (performance.now() - start)));
+  });
+  setTimeout(dismissLoader, 4200);
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast');
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3400);
+  }
+
+  /* ---------- theme ---------- */
+  var themeBtn = $('#themeToggle');
+  var metaTheme = $('meta[name="theme-color"]');
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#F7F5F0' : '#05060F');
+    try { localStorage.setItem('ptp-theme', t); } catch (e) {}
+    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  setTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+  }
+
+  /* ---------- scroll chrome ---------- */
+  var nav = $('#nav');
+  var bar = $('#scrollBar');
+  var toTop = $('#toTop');
+  var mobileCta = $('#mobileCta');
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (nav) nav.classList.toggle('is-scrolled', y > 12);
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+    if (toTop) toTop.classList.toggle('is-on', y > 720);
+    if (mobileCta) mobileCta.classList.toggle('is-on', y > 640);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* keep the sticky mobile CTA out of interactive sections */
+  if (mobileCta && 'IntersectionObserver' in window) {
+    var ctaBlockers = ['#demo', '#waitlist'].map(function (s) { return $(s); }).filter(Boolean);
+    var blocking = [];
+    var ctaObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var i = blocking.indexOf(en.target);
+        if (en.isIntersecting && i === -1) blocking.push(en.target);
+        if (!en.isIntersecting && i !== -1) blocking.splice(i, 1);
+      });
+      mobileCta.classList.toggle('is-off', blocking.length > 0);
+    }, { threshold: 0.02 });
+    ctaBlockers.forEach(function (el) { ctaObs.observe(el); });
+  }
+
+  /* ---------- nav spy ---------- */
+  var navLinks = $$('.nav__links a');
+  var spySections = $$('main section[id]');
+  if ('IntersectionObserver' in window && spySections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = '#' + en.target.id;
+        navLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === id); });
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    spySections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- mobile menu ---------- */
+  var menu = $('#mobileMenu');
+  var burger = $('#burger');
+  var menuClose = $('#menuClose');
+  var lastFocus = null;
+  function openMenu() {
+    if (!menu) return;
+    lastFocus = document.activeElement;
+    menu.classList.add('is-open');
+    menu.setAttribute('aria-hidden', 'false');
+    if (burger) burger.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    if (menuClose) menuClose.focus();
+  }
+  function closeMenu() {
+    if (!menu) return;
+    menu.classList.remove('is-open');
+    menu.setAttribute('aria-hidden', 'true');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (burger) burger.addEventListener('click', openMenu);
+  if (menuClose) menuClose.addEventListener('click', closeMenu);
+  if (menu) {
+    $$('a', menu).forEach(function (a) { a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu();
+    });
+    menu.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = $$('a,button', menu).filter(function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+  window.addEventListener('resize', debounce(function () {
+    if (window.innerWidth > 980 && menu && menu.classList.contains('is-open')) closeMenu();
+  }, 150));
+
+  /* ---------- reveal ---------- */
+  var reveals = $$('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); ro.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* ---------- counters ---------- */
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var comma = el.getAttribute('data-format') === 'comma';
+    var fmt = function (v) {
+      return comma ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec);
+    };
+    if (reduce) { el.textContent = fmt(target); return; }
+    var dur = 1600, t0 = performance.now();
+    function frame(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var counters = $$('[data-count]');
+  if (counters.length) {
+    if (!('IntersectionObserver' in window)) { counters.forEach(countUp); }
+    else {
+      var co = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { countUp(en.target); co.unobserve(en.target); }
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(function (el) { co.observe(el); });
+    }
+  }
+
+  /* ---------- spotlight ---------- */
+  if (fine) {
+    $$('.spot').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  if (fine && !reduce) {
+    $$('.magnetic').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        btn.style.transform = 'translate(' + (x * 5).toFixed(2) + 'px,' + (y * 4).toFixed(2) + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+    });
+  }
+
+  /* ---------- hero tilt ---------- */
+  var mock = $('#mock');
+  if (mock && fine && !reduce) {
+    var card = $('.mock__card', mock);
+    mock.addEventListener('mousemove', function (e) {
+      var r = mock.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      if (card) {
+        card.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+      }
+    });
+    mock.addEventListener('mouseleave', function () {
+      if (!card) return;
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  /* ---------- parallax ---------- */
+  var par = $$('[data-parallax]');
+  if (par.length && !reduce) {
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y > 1600) return;
+      par.forEach(function (el) {
+        el.style.translate = '0 ' + (y * parseFloat(el.getAttribute('data-parallax'))).toFixed(1) + 'px';
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- starfield ---------- */
+  var canvas = $('#stars');
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext('2d');
+    var stars = [], w = 0, h = 0, raf = null, t0 = performance.now();
+
+    var size = function () {
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(1, r.width);
+      h = Math.max(1, r.height);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(130, Math.round((w * h) / 13000));
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.25 + 0.3,
+          a: Math.random() * 0.55 + 0.16,
+          vx: (Math.random() - 0.5) * 0.07,
+          vy: (Math.random() - 0.5) * 0.06,
+          tw: Math.random() * Math.PI * 2
+        });
+      }
+      if (reduce) draw(t0);
+    };
+
+    var draw = function (now) {
+      ctx.clearRect(0, 0, w, h);
+      var light = root.getAttribute('data-theme') === 'light';
+      var t = now - t0;
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        s.x += s.vx; s.y += s.vy;
+        if (s.x < -6) s.x = w + 6;
+        if (s.x > w + 6) s.x = -6;
+        if (s.y < -6) s.y = h + 6;
+        if (s.y > h + 6) s.y = -6;
+        var alpha = light ? s.a * 0.42 : s.a * (0.62 + 0.38 * Math.sin(t / 1600 + s.tw));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = light ? 'rgba(46,58,110,' + alpha.toFixed(3) + ')' : 'rgba(214,224,255,' + alpha.toFixed(3) + ')';
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+
+    size();
+    if (!reduce) raf = requestAnimationFrame(draw);
+    window.addEventListener('resize', debounce(size, 200));
+    document.addEventListener('visibilitychange', function () {
+      cancelAnimationFrame(raf);
+      if (!document.hidden && !reduce) raf = requestAnimationFrame(draw);
+    });
+  }
+
+  /* ---------- custom cursor ---------- */
+  if (fine && !reduce) {
+    root.classList.add('has-cursor');
+    var ring = document.createElement('div');
+    var dot = document.createElement('div');
+    ring.className = 'cursor';
+    dot.className = 'cursor-dot';
+    ring.setAttribute('aria-hidden', 'true');
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    var rx = mx, ry = my, shown = false;
+    window.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!shown) {
+        shown = true;
+        ring.classList.add('is-on');
+        dot.classList.add('is-on');
+      }
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+      var hit = e.target.closest && e.target.closest('a,button,.dest,.bento__card,.quote,.plan');
+      ring.classList.toggle('is-grow', !!hit);
+    }, { passive: true });
+    (function loop() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseleave', function () {
+      ring.classList.remove('is-on');
+      dot.classList.remove('is-on');
+      shown = false;
+    });
+  }
+
+  /* ---------- year ---------- */
+  var year = $('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+
+/* ============================================================
+   PTP — interactions II
+   Demo planner · destinations · reviews · pricing · FAQ · forms
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var debounce = function (fn, ms) {
+    var t;
+    return function () {
+      var args = arguments, self = this;
+      clearTimeout(t);
+      t = setTimeout(function () { fn.apply(self, args); }, ms);
+    };
+  };
+  var toastEl = $('#toast');
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3400);
+  }
+
+  /* ---------- demo data ---------- */
+  var TRIPS = {
+    kyoto: {
+      meta: 'Kyoto · 6 days · $1,840',
+      total: 6,
+      prompt: '6 days in Kyoto on ~$1,850. Temples before the crowds, one great kaiseki, and as little transit as possible.',
+      reply: 'Done. I front-loaded the famous spots before 9am, kept afternoons loose, and put the kaiseki on night two. Estimated total: $1,840 — $240 under budget.',
+      days: [
+        { name: 'Land & east Kyoto', booked: '~$0 booked', items: [
+          ['10:30', 'Check in, drop bags', 'Machiya townhouse · Gion', '—'],
+          ['12:30', 'Nishiki Market lunch', 'Six stalls, one very good tamagoyaki', '$14'],
+          ['15:30', 'Kennin-ji temple', 'Quiet garden · 40 min', '$5'],
+          ['19:00', 'Pontochō alley dinner', 'Counter seats · walk-in', '$32']
+        ]},
+        { name: 'Arashiyama at sunrise', booked: '~$18 booked', items: [
+          ['06:30', 'Train to Arashiyama', '22 min · no transfers', '$3'],
+          ['07:15', 'Bamboo grove, first light', 'Before the tour groups · 45 min', 'Free'],
+          ['09:00', 'Tenryū-ji garden', 'Tea house opens at 9', '$5'],
+          ['12:30', 'Riverside soba', 'Hand-cut · 20 min queue max', '$10']
+        ]},
+        { name: 'Fushimi & the tea road', booked: '~$24 booked', items: [
+          ['07:30', 'Fushimi Inari', 'Full loop before 9am', 'Free'],
+          ['11:00', 'Fushimi sake district', 'Three tastings included', '$12'],
+          ['14:00', 'Uji tea room', '45 min by train · reserved', '$12'],
+          ['18:00', 'Gion at dusk', 'No rush, no bookings', 'Free']
+        ]}
+      ]
+    },
+    paris: {
+      meta: 'Paris · 6 days · $1,920',
+      total: 6,
+      prompt: '6 days in Paris in May, around $2k. Food markets and wine bars over museums, and I really hate queues.',
+      reply: 'Understood — mornings at markets, big museums in the late slot, and one slow day in the Loire. Estimated total: $1,920, including the train.',
+      days: [
+        { name: 'Left Bank, slowly', booked: '~$16 booked', items: [
+          ['10:30', 'Drop bags, 6th arrondissement', 'Hôtel de l’Abbaye · early check-in', '—'],
+          ['12:30', 'Marché d’Aligre', 'Cheese, oysters, a very good baguette', '$18'],
+          ['16:00', 'Musée d’Orsay', 'Timed entry · skip-the-line', '$16'],
+          ['20:00', 'Natural wine bar, 11e', 'Walk-in · no reservation needed', '$45']
+        ]},
+        { name: 'Marais & the 11e', booked: '~$0 booked', items: [
+          ['08:30', 'Bakery crawl, rue de Bretagne', 'Three stops · best croissant, day one', '$9'],
+          ['10:30', 'Village Saint-Paul', 'Courtyards, no crowds before noon', 'Free'],
+          ['13:00', 'Falafel on rue des Rosiers', 'The queue moves fast', '$12'],
+          ['17:00', 'Canal Saint-Martin walk', 'Golden hour on the water', 'Free']
+        ]},
+        { name: 'Loire, one long day', booked: '~$84 booked', items: [
+          ['07:12', 'Train to Blois', '1h 24m · reserved seats', '$42'],
+          ['10:00', 'Château de Chambord', 'Bike from the station', '$16'],
+          ['13:00', 'Picnic by the river', 'Market supplies from Blois', '$14'],
+          ['18:40', 'Train back to Paris', 'Dinner near Gare d’Austerlitz', '$12']
+        ]}
+      ]
+    },
+    lisbon: {
+      meta: 'Lisbon · 5 days · $1,260',
+      total: 5,
+      prompt: '4 full days in Lisbon, ~$1,200. Pastries, viewpoints, seafood — and absolutely no tourist-trap restaurants.',
+      reply: 'Easy. I kept Alfama for the evening, put Belém at opening time, and gave you one Sintra day with the first train. Estimated total: $1,260.',
+      days: [
+        { name: 'Alfama, uphill', booked: '~$0 booked', items: [
+          ['11:00', 'Check in, drop bags', 'Baixa · 8 min walk to the river', '—'],
+          ['13:00', 'Time Out Market', 'Go to the fish counters at the back', '$16'],
+          ['16:00', 'Castelo de São Jorge', 'Late entry · shortest line', '$11'],
+          ['20:30', 'Fado in Alfama', 'Small room · 5 tables', '$28']
+        ]},
+        { name: 'Belém & the river', booked: '~$11 booked', items: [
+          ['08:30', 'Pastéis de Belém', 'Before the tour buses · 2 is not enough', '$5'],
+          ['10:00', 'Jerónimos Monastery', 'First slot · 45 min', '$12'],
+          ['13:00', 'River lunch in Alcântara', 'Grilled fish, no menu photos', '$22'],
+          ['17:00', 'MAAT rooftop', 'Sunset over the bridge', 'Free']
+        ]},
+        { name: 'Sintra, first train', booked: '~$31 booked', items: [
+          ['07:40', 'Train to Sintra', '40 min · grab a window', '$5'],
+          ['09:00', 'Quinta da Regaleira', 'Initiation well before 10am', '$13'],
+          ['13:00', 'Lunch in São Pedro', 'Local tascas, not the square', '$13'],
+          ['16:00', 'Pena Palace terraces', 'Skip the interior queue', '$14']
+        ]}
+      ]
+    }
+  };
+
+  /* ---------- demo engine ---------- */
+  var chatScroll = $('#chatScroll');
+  var dayTabs = $('#dayTabs');
+  var dayList = $('#dayList');
+  var planMeta = $('#planMeta');
+  var cityButtons = $$('.demo__cities button');
+  var demoForm = $('#demoForm');
+  var demoInput = $('#demoInput');
+  var demoShell = $('#demoShell');
+  var replay = $('#replay');
+  var activeCity = 'kyoto';
+  var activeDay = 0;
+  var runId = 0;
+
+  function addMsg(role) {
+    if (!chatScroll) return null;
+    var wrap = document.createElement('div');
+    wrap.className = 'msg msg--' + role;
+    var av = document.createElement('span');
+    av.className = 'msg__avatar';
+    av.setAttribute('aria-hidden', 'true');
+    if (role === 'ai') {
+      av.innerHTML = '<svg class="icon"><use href="#i-spark"/></svg>';
+    } else {
+      av.textContent = 'You';
+      av.style.fontSize = '.5rem';
+      av.style.fontWeight = '800';
+    }
+    var bubble = document.createElement('div');
+    bubble.className = 'msg__bubble';
+    wrap.appendChild(av);
+    wrap.appendChild(bubble);
+    chatScroll.appendChild(wrap);
+    chatScroll.scrollTop = chatScroll.scrollHeight;
+    return bubble;
+  }
+
+  function typeInto(el, text, speed, id) {
+    return new Promise(function (resolve) {
+      if (reduce || speed === 0) {
+        el.textContent = text;
+        resolve();
+        return;
+      }
+      var i = 0;
+      (function tick() {
+        if (id !== runId) { resolve(); return; }
+        el.textContent += text.charAt(i);
+        i++;
+        if (chatScroll) chatScroll.scrollTop = chatScroll.scrollHeight;
+        if (i >= text.length) { resolve(); return; }
+        setTimeout(tick, speed + Math.random() * speed * 0.8);
+      })();
+    });
+  }
+
+  function renderDay(cityKey, dayIndex) {
+    var trip = TRIPS[cityKey];
+    if (!trip || !dayList) return;
+    var day = trip.days[dayIndex];
+    if (!day) return;
+    var items = day.items.map(function (it, i) {
+      return '<li style="--i:' + i + '"><time>' + it[0] + '</time><div><h4>' + it[1] +
+        '</h4><p>' + it[2] + '</p></div><span>' + it[3] + '</span></li>';
+    }).join('');
+    dayList.innerHTML = '<div class="daylist__head"><strong>' + day.name + '</strong><span>' + day.booked +
+      '</span></div><ul>' + items + '</ul>';
+  }
+
+  function setDayTabs(n) {
+    if (!dayTabs) return;
+    $$('button', dayTabs).forEach(function (b, i) {
+      b.setAttribute('aria-selected', String(i === n));
+      b.tabIndex = i === n ? 0 : -1;
+    });
+  }
+
+  function selectDay(n) {
+    var trip = TRIPS[activeCity];
+    if (!trip) return;
+    n = Math.max(0, Math.min(trip.days.length - 1, n));
+    activeDay = n;
+    setDayTabs(n);
+    renderDay(activeCity, n);
+  }
+
+  async function runDemo(cityKey) {
+    var trip = TRIPS[cityKey];
+    if (!trip || !chatScroll) return;
+    var id = ++runId;
+    activeCity = cityKey;
+    activeDay = 0;
+    cityButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-city') === cityKey));
+    });
+    if (planMeta) planMeta.textContent = trip.meta;
+    setDayTabs(0);
+    if (dayList) dayList.innerHTML = '<div class="daylist__empty">Reading your brief…</div>';
+    chatScroll.innerHTML = '';
+    chatScroll.setAttribute('aria-busy', 'true');
+
+    var userBubble = addMsg('user');
+    await typeInto(userBubble, trip.prompt, reduce ? 0 : 11, id);
+    if (id !== runId) return;
+
+    await wait(reduce ? 0 : 360);
+    if (id !== runId) return;
+
+    var aiBubble = addMsg('ai');
+    aiBubble.innerHTML = '<span class="typing" aria-label="PTP is planning"><i></i><i></i><i></i></span>';
+    await wait(reduce ? 0 : 900);
+    if (id !== runId) return;
+
+    aiBubble.textContent = '';
+    await typeInto(aiBubble, trip.reply, reduce ? 0 : 7, id);
+    if (id !== runId) return;
+
+    var meta = document.createElement('span');
+    meta.className = 'msg__meta';
+    meta.textContent = 'Planned in 7.4s · ' + trip.total + ' days · budget checked';
+    aiBubble.appendChild(meta);
+    renderDay(cityKey, 0);
+    chatScroll.setAttribute('aria-busy', 'false');
+    chatScroll.scrollTop = chatScroll.scrollHeight;
+  }
+
+  cityButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-pressed') === 'true' && chatScroll && chatScroll.children.length) return;
+      runDemo(b.getAttribute('data-city'));
+    });
+  });
+
+  if (demoForm) {
+    demoForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var val = (demoInput && demoInput.value || '').trim();
+      if (!val) return;
+      if (demoInput) demoInput.value = '';
+      var userBubble = addMsg('user');
+      if (userBubble) userBubble.textContent = val;
+      var aiBubble = addMsg('ai');
+      if (!aiBubble) return;
+      aiBubble.innerHTML = '<span class="typing" aria-label="PTP is thinking"><i></i><i></i><i></i></span>';
+      await wait(reduce ? 0 : 700);
+      var reply = /day|swap|move|change|rain|late|cancel/i.test(val)
+        ? 'In the live app I’d rebuild that day in about two seconds — weather, transit and opening hours included. Join the beta and I’ll do it for real.'
+        : 'Good ask. In the live app that becomes a day-by-day plan with real costs. Try Kyoto, Paris or Lisbon above to see the structure.';
+      aiBubble.textContent = reply;
+      if (chatScroll) chatScroll.scrollTop = chatScroll.scrollHeight;
+    });
+  }
+
+  if (replay) {
+    replay.addEventListener('click', function () { runDemo(activeCity); });
+  }
+
+  if (dayTabs) {
+    dayTabs.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      selectDay(parseInt(b.getAttribute('data-day'), 10) || 0);
+    });
+    dayTabs.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var btns = $$('button', dayTabs);
+      var i = btns.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
+      i = (i + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+      btns[i].focus();
+      selectDay(i);
+    });
+  }
+
+  if (demoShell && 'IntersectionObserver' in window) {
+    var demoSeen = false;
+    var demoObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !demoSeen) {
+          demoSeen = true;
+          runDemo('kyoto');
+          demoObs.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    demoObs.observe(demoShell);
+  }
+
+  /* ---------- destination filters ---------- */
+  var filters = $$('.filter');
+  var dests = $$('#destGrid .dest');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filters.forEach(function (b) {
+        b.classList.toggle('is-on', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      var f = btn.getAttribute('data-filter');
+      dests.forEach(function (card) {
+        var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
+        var show = f === 'all' || cats.indexOf(f) !== -1;
+        if (show) {
+          card.hidden = false;
+          requestAnimationFrame(function () { card.classList.remove('is-out'); });
+        } else {
+          card.classList.add('is-out');
+          setTimeout(function () {
+            if (card.classList.contains('is-out')) card.hidden = true;
+          }, 320);
+        }
+      });
+    });
+  });
+
+  $$('.dest__fav').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      toast(on ? 'Removed from your wishlist' : 'Saved to your wishlist');
+    });
+  });
+
+  /* ---------- reviews carousel ---------- */
+  var track = $('#quotesTrack');
+  var dotsWrap = $('#quoteDots');
+  var qPrev = $('#quotePrev');
+  var qNext = $('#quoteNext');
+  var qIndex = 0;
+
+  function perView() {
+    if (window.innerWidth <= 760) return 1;
+    if (window.innerWidth <= 980) return 2;
+    return 3;
+  }
+  function cardStep() {
+    if (!track) return 0;
+    var card = track.querySelector('.quote');
+    if (!card) return 0;
+    var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
+    return card.getBoundingClientRect().width + gap;
+  }
+  function pages() {
+    if (!track) return 1;
+    return Math.max(1, track.children.length - perView() + 1);
+  }
+  function goTo(i) {
+    if (!track) return;
+    var max = pages() - 1;
+    qIndex = Math.max(0, Math.min(max, i));
+    track.scrollTo({ left: qIndex * cardStep(), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function paintDots() {
+    if (!dotsWrap) return;
+    $$('button', dotsWrap).forEach(function (b, i) {
+      b.classList.toggle('is-on', i === qIndex);
+      b.setAttribute('aria-current', String(i === qIndex));
+    });
+    if (qPrev) qPrev.disabled = qIndex <= 0;
+    if (qNext) qNext.disabled = qIndex >= pages() - 1;
+  }
+  function buildDots() {
+    if (!dotsWrap || !track) return;
+    dotsWrap.innerHTML = '';
+    for (var i = 0; i < pages(); i++) {
+      (function (n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Go to review page ' + (n + 1));
+        b.addEventListener('click', function () { goTo(n); });
+        dotsWrap.appendChild(b);
+      })(i);
+    }
+    if (qIndex > pages() - 1) qIndex = pages() - 1;
+    paintDots();
+  }
+  if (track) {
+    buildDots();
+    var onTrackScroll = function () {
+      var step = cardStep() || 1;
+      qIndex = Math.max(0, Math.min(pages() - 1, Math.round(track.scrollLeft / step)));
+      paintDots();
+    };
+    track.addEventListener('scroll', debounce(onTrackScroll, 60), { passive: true });
+    if (qPrev) qPrev.addEventListener('click', function () { goTo(qIndex - 1); });
+    if (qNext) qNext.addEventListener('click', function () { goTo(qIndex + 1); });
+
+    var quotesVisible = false;
+    var quotesSection = $('.quotes');
+    if (quotesSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { quotesVisible = en.isIntersecting; });
+      }, { threshold: 0.2 }).observe(quotesSection);
+    } else {
+      quotesVisible = true;
+    }
+
+    var autoplay = !reduce ? setInterval(function () {
+      if (!quotesVisible || document.hidden || track.matches(':hover') || track.contains(document.activeElement)) return;
+      goTo(qIndex >= pages() - 1 ? 0 : qIndex + 1);
+    }, 6000) : null;
+    window.addEventListener('resize', debounce(function () { buildDots(); }, 220));
+  }
+
+  /* ---------- pricing toggle ---------- */
+  var billToggle = $('#billingToggle');
+  var amounts = $$('.plan__amount');
+  var billMonthly = $('#billMonthly');
+  var billYearly = $('#billYearly');
+  var yearly = false;
+  function setBilling(y) {
+    yearly = y;
+    if (billToggle) {
+      billToggle.setAttribute('aria-checked', String(y));
+      billToggle.setAttribute('aria-label', y ? 'Billing: yearly. Switch to monthly' : 'Billing: monthly. Switch to yearly');
+    }
+    if (billMonthly) billMonthly.classList.toggle('is-active', !y);
+    if (billYearly) billYearly.classList.toggle('is-active', y);
+    amounts.forEach(function (el) {
+      var v = y ? el.getAttribute('data-yearly') : el.getAttribute('data-monthly');
+      if (el.textContent !== v) {
+        el.textContent = v;
+        el.classList.remove('is-pop');
+        void el.offsetWidth;
+        el.classList.add('is-pop');
+      }
+      var per = el.parentElement ? el.parentElement.querySelector('.plan__per') : null;
+      if (per) {
+        per.textContent = v === '0' ? 'forever' : (y ? '/mo · billed yearly' : '/month');
+      }
+    });
+  }
+  if (billToggle) {
+    billToggle.addEventListener('click', function () { setBilling(!yearly); });
+    setBilling(false);
+  }
+
+  /* ---------- FAQ ---------- */
+  $$('.qa__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var qa = btn.closest('.qa');
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      $$('.qa__btn').forEach(function (other) {
+        if (other === btn) return;
+        other.setAttribute('aria-expanded', 'false');
+        var box = other.closest('.qa');
+        if (box) box.classList.remove('is-open');
+      });
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      if (qa) qa.classList.toggle('is-open', !isOpen);
+    });
+  });
+
+  /* ---------- waitlist ---------- */
+  var form = $('#waitlistForm');
+  var email = $('#email');
+  var success = $('#formSuccess');
+  var note = $('#formNote');
+  if (form) {
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!email) return;
+      var val = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        toast('That email doesn’t look quite right');
+        email.focus();
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      var old = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = 'Reserving…';
+      }
+      await wait(reduce ? 0 : 750);
+      form.hidden = true;
+      if (success) success.hidden = false;
+      if (note) note.hidden = true;
+      toast('You’re in — check your inbox.');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = old;
+      }
+    });
+  }
+
+  /* ---------- placeholder links ---------- */
+  $$('.soon').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      toast('Coming soon — we’re still building that bit.');
+    });
+  });
+})();
+
