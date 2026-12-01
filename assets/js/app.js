@@ -494,6 +494,18 @@
       faq_q4: "PTP kiếm tiền như thế nào?",
       faq_q5: "Tại sao thay thế hướng dẫn viên thay vì chỉ liệt kê địa điểm?",
       faq_q6: "Các bạn có đang gọi vốn không?",
+      desc_1: "Sắp xếp theo khu phố, giờ mở cửa và thời gian di chuyển. Buổi sáng dành cho buổi sáng, bữa trưa dài, và buổi tối không phải chạy đua xuyên thành phố.",
+      desc_2: "Bảo tàng đóng cửa, tàu trễ, hàng chờ 90 phút. Hỏi một lần — hoặc để nó tự nhận ra — và phần còn lại của ngày được xây dựng lại.",
+      desc_3: "Hàng tồn kho thật, giá thật, một xác nhận. Không mười bốn tab, không gõ lại thẻ.",
+      desc_4: "Giờ mở cửa, kiểu hàng chờ, quán izakaya sáu chỗ. Lựa chọn đến từ người đi bộ trên những con phố này — không phải từ bảng xếp hạng.",
+      desc_5: "Biết còn bao nhiêu trước khi chi tiêu, chia với bạn bè, và giữ mọi hóa đơn ở một nơi.",
+      desc_6: "Bản đồ, vé và toàn bộ kế hoạch được lưu trên điện thoại. Hạ cánh và tiếp tục di chuyển — không phí roaming, không hoảng loạn.",
+      faq_a1: "Một siêu ứng dụng du lịch. Một nơi để lập kế hoạch chuyến đi, đặt vé máy bay, khách sạn và hoạt động, rồi được hướng dẫn qua thành phố như người địa phương.",
+      faq_a2: "Chatbot viết đoạn văn. PTP chạy một kế hoạch thực tế với giờ mở cửa, thời gian di chuyển và giá thật, rồi hành động thay bạn.",
+      faq_a3: "Thử nghiệm kín trên iOS và Android: lập kế hoạch AI, bản đồ ngoại tuyến, và đặt chỗ một số thành phố. Phần còn lại đang được xây dựng.",
+      faq_a4: "Hai dòng. Đăng ký cho hướng dẫn — miễn phí để lập kế hoạch, trả phí để được hướng dẫn. Và hoa hồng trên các đặt chỗ trong ứng dụng.",
+      faq_a5: "Hướng dẫn riêng tốn 200–400 đô mỗi ngày và chỉ có ở một số thành phố. PTP đưa cùng chất lượng đó vào điện thoại của mọi người, ở mọi nơi.",
+      faq_a6: "Có — chúng tôi đang gọi vốn seed để mở rộng phủ sóng và đưa ứng dụng ra công chúng.",
     }
   };
 
