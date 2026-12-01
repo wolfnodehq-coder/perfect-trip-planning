@@ -404,6 +404,63 @@
     });
   }
 
+
+  /* ---------- language (EN / VI) ---------- */
+  var LANG = {
+    en: {
+      nav_product: "Product",
+      nav_guide: "The guide",
+      nav_demo: "Demo",
+      nav_app: "The app",
+      nav_pricing: "Pricing",
+      nav_cta: "Get the app",
+      hero_1: "Your own",
+      hero_2: "local guide",
+      hero_3: "everywhere.",
+      hero_lede: "PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide."
+    },
+    vi: {
+      nav_product: "Sản phẩm",
+      nav_guide: "Hướng dẫn",
+      nav_demo: "Demo",
+      nav_app: "Ứng dụng",
+      nav_pricing: "Giá",
+      nav_cta: "Tải ứng dụng",
+      hero_1: "Người hướng dẫn",
+      hero_2: "địa phương",
+      hero_3: "của riêng bạn.",
+      hero_lede: "PTP lập kế hoạch chuyến đi, đặt vé máy bay, khách sạn và vé tham quan, rồi dẫn bạn khám phá thành phố như một người địa phương. Đi một mình — nhưng luôn có người hướng dẫn."
+    }
+  };
+
+  var currentLang = "en";
+  try { currentLang = localStorage.getItem("ptp-lang") || "en"; } catch (e) {}
+  if (currentLang !== "vi") currentLang = "en";
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    var dict = LANG[lang] || LANG.en;
+    $$("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    var label = lang === "vi" ? "VI" : "EN";
+    $$(".lang-btn__label").forEach(function (el) { el.textContent = label; });
+    try { localStorage.setItem("ptp-lang", lang); } catch (e) {}
+  }
+
+  function toggleLang() {
+    applyLang(currentLang === "en" ? "vi" : "en");
+  }
+
+  var langBtn = $("#langToggle");
+  var langBtnMobile = $("#langToggleMobile");
+  if (langBtn) langBtn.addEventListener("click", toggleLang);
+  if (langBtnMobile) langBtnMobile.addEventListener("click", toggleLang);
+
+  applyLang(currentLang);
+
   /* ---------- year ---------- */
   var year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
@@ -439,22 +496,6 @@
   }
 
   /* ---------- demo data ---------- */
-
-  function smartReply(text) {
-    var t = (text || "").toLowerCase();
-    if (t.includes("cheap") || t.includes("budget") || t.includes("less") || t.includes("lower"))
-      return "Trimmed the pricier stops and kept the strongest experiences. New total is lower — want me to lock this version in?";
-    if (t.includes("food") || t.includes("market") || t.includes("eat") || t.includes("restaurant"))
-      return "Added a proper food day with a morning market and two strong local spots. Timing stays walkable.";
-    if (t.includes("rain") || t.includes("weather") || t.includes("indoor"))
-      return "Moved the outdoor-heavy day and kept solid indoor options ready. The plan still flows.";
-    if (t.includes("slow") || t.includes("relax") || t.includes("less rushed") || t.includes("more time"))
-      return "Opened up the afternoons and removed one rushed transfer. It feels calmer now.";
-    if (t.includes("night") || t.includes("evening") || t.includes("sunset"))
-      return "Shifted a couple of stops later so you get the better light and quieter streets.";
-    return "Updated the plan around that. The flow is tighter and the costs stayed in range. Want me to adjust anything else?";
-  }
-
   var TRIPS = {
     kyoto: {
       meta: 'Kyoto · 6 days · $1,840',
@@ -681,11 +722,9 @@
       if (!aiBubble) return;
       aiBubble.innerHTML = '<span class="typing" aria-label="PTP is thinking"><i></i><i></i><i></i></span>';
       await wait(reduce ? 0 : 700);
-      var reply = (typeof smartReply === "function")
-        ? smartReply(val)
-        : (/day|swap|move|change|rain|late|cancel/i.test(val)
-          ? 'In the live app I’d rebuild that day in about two seconds — weather, transit and opening hours included. Get the app and I’ll do it for real.'
-          : 'Good ask. In the live app that becomes a day-by-day plan with real costs. Try Kyoto, Paris or Lisbon above to see the structure.');
+      var reply = /day|swap|move|change|rain|late|cancel/i.test(val)
+        ? 'In the live app I’d rebuild that day in about two seconds — weather, transit and opening hours included. Get the app and I’ll do it for real.'
+        : 'Good ask. In the live app that becomes a day-by-day plan with real costs. Try Kyoto, Paris or Lisbon above to see the structure.';
       aiBubble.textContent = reply;
       if (chatScroll) chatScroll.scrollTop = chatScroll.scrollHeight;
     });

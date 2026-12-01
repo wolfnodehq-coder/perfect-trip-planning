@@ -352,6 +352,12 @@ section{scroll-margin-top:84px}
 .nav__links a:hover,.nav__links a.is-active{color:var(--ink)}
 .nav__links a:hover::after,.nav__links a.is-active::after{transform:scaleX(1)}
 .nav__actions{display:flex;align-items:center;gap:10px}
+
+.lang-btn{
+  min-width:40px;font-size:.72rem;font-weight:800;letter-spacing:.04em;
+}
+.lang-btn__label{pointer-events:none;}
+
 .icon-btn{
   width:40px;height:40px;border-radius:50%;
   display:grid;place-items:center;

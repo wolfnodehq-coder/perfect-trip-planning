@@ -116,19 +116,23 @@
     </a>
 
     <nav class="nav__links" aria-label="Primary">
-      <a href="#features" data-nav>Product</a>
-      <a href="#guide" data-nav>The guide</a>
-      <a href="#demo" data-nav>Demo</a>
-      <a href="#app" data-nav>The app</a>
-      <a href="#pricing" data-nav>Pricing</a>
+      <a href="#features" data-nav data-i18n="nav_product">Product</a>
+      <a href="#guide" data-nav data-i18n="nav_guide">The guide</a>
+      <a href="#demo" data-nav data-i18n="nav_demo">Demo</a>
+      <a href="#app" data-nav data-i18n="nav_app">The app</a>
+      <a href="#pricing" data-nav data-i18n="nav_pricing">Pricing</a>
     </nav>
 
     <div class="nav__actions">
+      
+      <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">
+        <span class="lang-btn__label">EN</span>
+      </button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
         <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
         <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
-      <a class="btn btn--primary btn--sm nav__cta" href="#waitlist">Get the app</a>
+      <a class="btn btn--primary btn--sm nav__cta" href="#waitlist" data-i18n="nav_cta">Get the app</a>
       <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
@@ -144,17 +148,21 @@
       <span class="brand__mark" data-logo></span>
       <span class="brand__word">PTP<span class="brand__dot">.</span></span>
     </a>
+    
+    <button class="icon-btn lang-btn" id="langToggleMobile" type="button" aria-label="Switch language">
+      <span class="lang-btn__label">EN</span>
+    </button>
     <button class="icon-btn" id="menuClose" type="button" aria-label="Close menu">
       <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
   </div>
   <nav class="mobile-menu__nav container" aria-label="Mobile">
-    <a href="#features"><span>01</span>Product</a>
-    <a href="#guide"><span>02</span>The guide</a>
+    <a href="#features"><span>01</span data-i18n="nav_product">Product</a>
+    <a href="#guide"><span>02</span data-i18n="nav_guide">The guide</a>
     <a href="#how"><span>03</span>How it works</a>
     <a href="#demo"><span>04</span>Live demo</a>
-    <a href="#app"><span>05</span>The app</a>
-    <a href="#pricing"><span>06</span>Pricing</a>
+    <a href="#app"><span>05</span data-i18n="nav_app">The app</a>
+    <a href="#pricing"><span>06</span data-i18n="nav_pricing">Pricing</a>
   </nav>
   <div class="mobile-menu__foot container">
     <a class="btn btn--primary btn--lg" href="#waitlist">Get the app <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -192,13 +200,13 @@
         </a>
 
         <h1 class="display hero__title">
-          <span class="line"><span>Your own</span></span>
-          <span class="line"><span><em>local guide</em>,</span></span>
-          <span class="line"><span>everywhere.</span></span>
+          <span class="line"><span data-i18n="hero_1">Your own</span></span>
+          <span class="line"><span><em data-i18n="hero_2">local guide</em>,</span></span>
+          <span class="line"><span data-i18n="hero_3">everywhere.</span></span>
         </h1>
 
         <p class="lede reveal" style="--d:2">
-          PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide.
+          <span data-i18n="hero_lede">PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide.</span>
         </p>
 
         <div class="hero__cta reveal" style="--d:3">
@@ -632,7 +640,7 @@
 
             <form class="chat__composer" id="demoForm">
               <label class="sr-only" for="demoInput">Ask PTP to change something</label>
-              <input id="demoInput" type="text" placeholder="Try: “make it cheaper”, “add a food day”, or “slow it down”" autocomplete="off">
+              <input id="demoInput" type="text" placeholder="Ask for anything — “swap day 4 for a day trip”" autocomplete="off">
               <button type="submit" aria-label="Send message">
                 <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
               </button>
@@ -970,7 +978,7 @@
             <strong class="plan__amount" data-monthly="0" data-yearly="0">0</strong>
             <span class="plan__per" data-per>forever</span>
           </div>
-          <a class="btn btn--ghost btn--full" href="#waitlist">Get the app</a>
+          <a class="btn btn--ghost btn--full" href="#waitlist" data-i18n="nav_cta">Get the app</a>
           <ul class="plan__list">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 3 trips a month</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Day-by-day itineraries</li>
@@ -991,7 +999,7 @@
             <strong class="plan__amount" data-monthly="8" data-yearly="6">8</strong>
             <span class="plan__per" data-per>/month</span>
           </div>
-          <a class="btn btn--primary btn--full" href="#waitlist">Get the app</a>
+          <a class="btn btn--primary btn--full" href="#waitlist" data-i18n="nav_cta">Get the app</a>
           <p class="plan__note">7 days free · cancel in two clicks</p>
           <ul class="plan__list">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Everything in Explorer</li>
@@ -1013,7 +1021,7 @@
             <strong class="plan__amount" data-monthly="19" data-yearly="15">19</strong>
             <span class="plan__per" data-per>/month</span>
           </div>
-          <a class="btn btn--ghost btn--full" href="#waitlist">Get the app</a>
+          <a class="btn btn--ghost btn--full" href="#waitlist" data-i18n="nav_cta">Get the app</a>
           <p class="plan__note">Includes a human review</p>
           <ul class="plan__list">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Everything in Voyager</li>
@@ -1173,12 +1181,12 @@
       <nav class="footer__cols" aria-label="Footer">
         <div>
           <h3>Product</h3>
-          <a href="#features">Product</a>
-          <a href="#guide">The guide</a>
+          <a href="#features" data-i18n="nav_product">Product</a>
+          <a href="#guide" data-i18n="nav_guide">The guide</a>
           <a href="#demo">Live demo</a>
-          <a href="#app">The app</a>
+          <a href="#app" data-i18n="nav_app">The app</a>
           <a href="#destinations">Coverage</a>
-          <a href="#pricing">Pricing</a>
+          <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
         </div>
         <div>
           <h3>Company</h3>
@@ -1222,7 +1230,7 @@
 <!-- MOBILE CTA BAR -->
 <div class="mobile-cta" id="mobileCta">
   <div><strong>Get the app</strong><span>iOS &amp; Android · private beta</span></div>
-  <a class="btn btn--primary btn--sm" href="#waitlist">Get the app</a>
+  <a class="btn btn--primary btn--sm" href="#waitlist" data-i18n="nav_cta">Get the app</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
