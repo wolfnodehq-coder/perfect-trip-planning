@@ -41,6 +41,17 @@ The repo ships with a GitHub Pages workflow (`.github/workflows/deploy.yml`).
 
 > If you host on a custom domain, update `canonical`, `og:url`, `og:image`, `twitter:image`, `robots.txt` and `sitemap.xml`.
 
+### Cache busting
+
+GitHub Pages serves HTML with `Cache-Control: max-age=600`, so an open tab can keep showing the previous build for up to ten minutes after a deploy. The stylesheet and script are referenced with a version query (`?v=2`). **Bump it whenever you edit `styles.css` or `app.js`** so returning visitors fetch the new files immediately:
+
+```html
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<script src="assets/js/app.js?v=3" defer></script>
+```
+
+The footer shows the current build marker (`v1.0`, `<meta name="ptp-build">`), which is the quickest way to confirm you're looking at a fresh deploy.
+
 ## Project structure
 
 ```

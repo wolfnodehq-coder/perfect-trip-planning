@@ -1355,6 +1355,12 @@ body.menu-open{overflow:hidden}
   font-size:.7rem;color:var(--muted);
 }
 .footer__tag{color:var(--muted)}
+.footer__build{
+  display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;
+  border:1px solid var(--line);font-size:.6rem;font-weight:800;
+  letter-spacing:.06em;color:var(--ink-2);vertical-align:1px;
+  font-variant-numeric:tabular-nums;
+}
 
 /* ---------- 17 · chrome ---------- */
 .to-top{
