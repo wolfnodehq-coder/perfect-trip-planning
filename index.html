@@ -6,7 +6,7 @@
 <title>PTP — The travel super-app</title>
 <meta name="description" content="PTP plans, books and guides the whole trip in one app — flights, hotels, activities, maps and payments, with an AI guide that knows the city like someone who lives there.">
 <meta name="theme-color" content="#05060F">
-<meta name="ptp-build" content="v2.1">
+<meta name="ptp-build" content="v2.2">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://www.perfecttripplanning.com/">
 <meta property="og:type" content="website">
@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<link rel="preload" as="image" href="assets/img/dest/amalfi.jpg?v=5" fetchpriority="high">
 <script>document.documentElement.classList.add('js');</script>
 <script>
   try {
@@ -166,6 +167,9 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero__bg" aria-hidden="true">
+      <div class="hero__photo">
+        <img src="assets/img/dest/amalfi.jpg?v=5" alt="" width="900" height="598" fetchpriority="high" decoding="async">
+      </div>
       <div class="blob blob--violet" data-parallax="0.12"></div>
       <div class="blob blob--cyan" data-parallax="-0.08"></div>
       <div class="blob blob--rose" data-parallax="0.05"></div>
@@ -241,31 +245,7 @@
             </div>
 
             <div class="mock__scene">
-              <svg viewBox="0 0 420 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                  <linearGradient id="kyotoSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#2b1a4e"/>
-                    <stop offset=".5" stop-color="#7a3a67"/>
-                    <stop offset="1" stop-color="#f0956a"/>
-                  </linearGradient>
-                </defs>
-                <rect width="420" height="168" fill="url(#kyotoSky)"/>
-                <circle cx="318" cy="70" r="27" fill="#ffd7a6" opacity=".92"/>
-                <circle cx="318" cy="70" r="40" fill="#ffd7a6" opacity=".12"/>
-                <path d="M0 118 74 84l58 32 68-30 62 40 78-26 80 34v34H0Z" fill="#2a1640" opacity=".62"/>
-                <path d="M0 138 92 112l72 28 84-26 70 24 102-16v46H0Z" fill="#150a26" opacity=".9"/>
-                <g fill="#100619">
-                  <rect x="52" y="88" width="7" height="62" rx="2"/>
-                  <rect x="112" y="88" width="7" height="62" rx="2"/>
-                  <path d="M38 82h95l-5 9H43Z"/>
-                  <path d="M44 96h83v7H44Z"/>
-                  <rect x="76" y="82" width="14" height="12"/>
-                </g>
-                <g stroke="#ffd7a6" stroke-width="1.6" stroke-linecap="round" opacity=".7" fill="none">
-                  <path d="M196 52c6-5 12-5 18 0"/>
-                  <path d="M222 62c5-4 10-4 15 0"/>
-                </g>
-              </svg>
+              <img class="mock__scene-img" src="assets/img/dest/kyoto.jpg?v=5" alt="" width="900" height="600" loading="eager" decoding="async">
               <span class="mock__scene-tag">Higashiyama · 6:40 PM</span>
               <span class="mock__scene-badge"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Sunset slot added</span>
             </div>
@@ -713,7 +693,7 @@
       <div class="dest-grid" id="destGrid">
         <article class="dest spot reveal" data-cat="culture">
           <div class="dest__art">
-            <img class="dest__scene" src="assets/img/dest/kyoto.jpg?v=4" alt="Vermilion torii gates at Fushimi Inari, Kyoto" width="900" height="600" loading="lazy" decoding="async">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/kyoto.jpg?v=4" alt="Vermilion torii gates at Fushimi Inari, Kyoto" width="900" height="600" loading="lazy" decoding="async">
             <span class="dest__badge">Culture</span>
             <button class="dest__fav" type="button" aria-label="Save Kyoto" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -729,7 +709,7 @@
 
         <article class="dest spot reveal" data-cat="city coast" style="--d:1">
           <div class="dest__art">
-            <img class="dest__scene" src="assets/img/dest/lisbon.jpg?v=4" alt="Lisbon rooftops and the Tagus river from a hillside viewpoint" width="900" height="466" loading="lazy" decoding="async">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/lisbon.jpg?v=4" alt="Lisbon rooftops and the Tagus river from a hillside viewpoint" width="900" height="466" loading="lazy" decoding="async">
             <span class="dest__badge">City · Coast</span>
             <button class="dest__fav" type="button" aria-label="Save Lisbon" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -745,7 +725,7 @@
 
         <article class="dest spot reveal" data-cat="nature" style="--d:2">
           <div class="dest__art">
-            <img class="dest__scene" src="assets/img/dest/reykjavik.jpg?v=4" alt="Hallgrímskirkja and downtown Reykjavík lit up at night" width="900" height="600" loading="lazy" decoding="async">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/reykjavik.jpg?v=4" alt="Hallgrímskirkja and downtown Reykjavík lit up at night" width="900" height="600" loading="lazy" decoding="async">
             <span class="dest__badge">Nature</span>
             <button class="dest__fav" type="button" aria-label="Save Reykjavík" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -761,7 +741,7 @@
 
         <article class="dest spot reveal" data-cat="culture">
           <div class="dest__art">
-            <img class="dest__scene" src="assets/img/dest/marrakech.jpg?v=4" alt="Djemaa el-Fna square in Marrakech at dusk" width="900" height="600" loading="lazy" decoding="async">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/marrakech.jpg?v=4" alt="Djemaa el-Fna square in Marrakech at dusk" width="900" height="600" loading="lazy" decoding="async">
             <span class="dest__badge">Culture</span>
             <button class="dest__fav" type="button" aria-label="Save Marrakech" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -777,7 +757,7 @@
 
         <article class="dest spot reveal" data-cat="coast" style="--d:1">
           <div class="dest__art">
-            <img class="dest__scene" src="assets/img/dest/amalfi.jpg?v=4" alt="Cliffside villages on the Amalfi Coast above the sea" width="900" height="598" loading="lazy" decoding="async">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/amalfi.jpg?v=4" alt="Cliffside villages on the Amalfi Coast above the sea" width="900" height="598" loading="lazy" decoding="async">
             <span class="dest__badge">Coast</span>
             <button class="dest__fav" type="button" aria-label="Save Amalfi" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -793,7 +773,7 @@
 
         <article class="dest spot reveal" data-cat="nature" style="--d:2">
           <div class="dest__art">
-            <img class="dest__scene" src="assets/img/dest/banff.jpg?v=4" alt="Moraine Lake and the Valley of the Ten Peaks at sunrise, Banff" width="900" height="582" loading="lazy" decoding="async">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/banff.jpg?v=4" alt="Moraine Lake and the Valley of the Ten Peaks at sunrise, Banff" width="900" height="582" loading="lazy" decoding="async">
             <span class="dest__badge">Nature</span>
             <button class="dest__fav" type="button" aria-label="Save Banff" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -1110,7 +1090,7 @@
   <!-- PHOTO BAND -->
   <section class="band" aria-label="Travel solo, arrive guided">
     <div class="band__media" aria-hidden="true">
-      <img class="band__img" src="assets/img/dest/wanderer.jpg?v=4" alt="" width="2000" height="1470" loading="lazy" decoding="async">
+      <img class="band__img" data-img-parallax src="assets/img/dest/wanderer.jpg?v=4" alt="" width="2000" height="1470" loading="lazy" decoding="async">
     </div>
     <div class="container band__inner reveal">
       <p class="band__eyebrow">Travel solo · Arrive guided</p>
@@ -1232,10 +1212,12 @@
 
     <div class="footer__bottom">
       <p>© <span id="year">2026</span> PTP — Perfect Trip Planning. All rights reserved.</p>
-      <p class="footer__tag">The tour guide, rebuilt as software. <span class="footer__build" id="buildTag">v2.1</span></p>
+      <p class="footer__tag">The tour guide, rebuilt as software. <span class="footer__build" id="buildTag">v2.2</span></p>
     </div>
   </div>
 </footer>
+
+<div class="scroll-veil" aria-hidden="true"></div>
 
 <!-- MOBILE CTA BAR -->
 <div class="mobile-cta" id="mobileCta">
@@ -1248,6 +1230,6 @@
   <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
 </button>
 
-<script src="assets/js/app.js?v=4" defer></script>
+<script src="assets/js/app.js?v=5" defer></script>
 </body>
 </html>

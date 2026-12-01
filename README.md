@@ -56,14 +56,14 @@ The custom domain is set in **Settings → Pages → Custom domain** and mirrore
 
 ### Cache busting
 
-GitHub Pages serves HTML with `Cache-Control: max-age=600`, so an open tab can keep showing the previous build for up to ten minutes after a deploy. The stylesheet and script are referenced with a version query (`?v=4`). **Bump it whenever you edit `styles.css` or `app.js`** so returning visitors fetch the new files immediately:
+GitHub Pages serves HTML with `Cache-Control: max-age=600`, so an open tab can keep showing the previous build for up to ten minutes after a deploy. The stylesheet and script are referenced with a version query (`?v=5`). **Bump it whenever you edit `styles.css` or `app.js`** so returning visitors fetch the new files immediately:
 
 ```html
-<link rel="stylesheet" href="assets/css/styles.css?v=4">
-<script src="assets/js/app.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<script src="assets/js/app.js?v=5" defer></script>
 ```
 
-The footer shows the current build marker (`v2.1`, `<meta name="ptp-build">`), which is the quickest way to confirm you're looking at a fresh deploy.
+The footer shows the current build marker (`v2.2`, `<meta name="ptp-build">`), which is the quickest way to confirm you're looking at a fresh deploy.
 
 ## Project structure
 
@@ -93,6 +93,7 @@ The footer shows the current build marker (`v2.1`, `<meta name="ptp-build">`), w
 | Destinations (photos + data) | `index.html` → `#destinations`; swap files in `assets/img/dest/` |
 | The guide + app screens | `index.html` → `#guide`, `#app` |
 | Coverage, traction, vision | `index.html` → `.coverage`, `.stats`, `#vision` |
+| Hero photo + scroll motion | `index.html` → `.hero__photo`; `assets/js/app.js` → scroll motion |
 | Prices | `index.html` → `#pricing` (`data-monthly` / `data-yearly`) |
 | App Store buttons | `index.html` → `#waitlist .store-btns` (currently "coming soon" toasts) |
 | Links | footer, nav, socials, `mailto:` |

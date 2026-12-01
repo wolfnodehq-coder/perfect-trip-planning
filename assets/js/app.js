@@ -256,6 +256,58 @@
     }, { passive: true });
   }
 
+  /* ---------- scroll motion (hero exit, heading dissolve, photo drift) ---------- */
+  var heroSection = $('.hero');
+  var driftEls = $$('.sec-head, .band__inner');
+  var imgPars = $$('[data-img-parallax]');
+  if (!reduce && (heroSection || driftEls.length || imgPars.length)) {
+    var motionQueued = false;
+    var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+
+    var applyMotion = function () {
+      motionQueued = false;
+      var vh = window.innerHeight;
+      var y = window.scrollY || window.pageYOffset || 0;
+
+      document.documentElement.style.setProperty('--scroll-veil', clamp01(y / 320).toFixed(3));
+
+      if (heroSection) {
+        heroSection.style.setProperty('--hero-exit', clamp01(y / (vh * 0.9)).toFixed(3));
+      }
+
+      /* section headings break up and dissolve as they leave the top */
+      for (var i = 0; i < driftEls.length; i++) {
+        var el = driftEls[i];
+        var r = el.getBoundingClientRect();
+        if (r.top > vh * 0.52) {
+          el.style.removeProperty('opacity');
+          el.style.removeProperty('transform');
+          continue;
+        }
+        var f = clamp01(r.bottom / (vh * 0.28));
+        el.style.opacity = (0.12 + 0.88 * f).toFixed(3);
+        el.style.transform = 'translateY(' + ((1 - f) * -26).toFixed(1) + 'px)';
+      }
+
+      /* photos drift against the scroll inside their frames */
+      for (var j = 0; j < imgPars.length; j++) {
+        var im = imgPars[j];
+        var hr = im.parentElement.getBoundingClientRect();
+        if (hr.bottom < -160 || hr.top > vh + 160) continue;
+        var mid = (hr.top + hr.height / 2) - vh / 2;
+        im.style.translate = '0 ' + ((mid / vh) * -18).toFixed(1) + 'px';
+      }
+    };
+
+    var queueMotion = function () {
+      if (!motionQueued) { motionQueued = true; requestAnimationFrame(applyMotion); }
+    };
+
+    window.addEventListener('scroll', queueMotion, { passive: true });
+    window.addEventListener('resize', queueMotion, { passive: true });
+    applyMotion();
+  }
+
   /* ---------- starfield ---------- */
   var canvas = $('#stars');
   if (canvas && canvas.getContext) {
