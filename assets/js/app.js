@@ -506,6 +506,20 @@
       faq_a4: "Hai dòng. Đăng ký cho hướng dẫn — miễn phí để lập kế hoạch, trả phí để được hướng dẫn. Và hoa hồng trên các đặt chỗ trong ứng dụng.",
       faq_a5: "Hướng dẫn riêng tốn 200–400 đô mỗi ngày và chỉ có ở một số thành phố. PTP đưa cùng chất lượng đó vào điện thoại của mọi người, ở mọi nơi.",
       faq_a6: "Có — chúng tôi đang gọi vốn seed để mở rộng phủ sóng và đưa ứng dụng ra công chúng.",
+      plan_explorer: "Khám phá",
+      plan_voyager: "Lữ hành",
+      plan_concierge: "Hướng dẫn viên",
+      plan_popular: "Phổ biến nhất",
+      plan_note: "7 ngày miễn phí · hủy trong hai lần nhấn",
+      step_1: "Nói nơi và thời gian",
+      step_2: "Nó lập kế hoạch và đặt chỗ",
+      step_3: "Nó dẫn bạn đến đó",
+      cat_culture: "Văn hóa",
+      cat_nature: "Thiên nhiên",
+      cat_coast: "Bờ biển",
+      btn_see: "Xem nó lập kế hoạch",
+      btn_early: "Truy cập sớm",
+      btn_wait: "Tham gia danh sách chờ",
     }
   };
 
