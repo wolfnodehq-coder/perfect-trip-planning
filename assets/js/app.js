@@ -359,7 +359,7 @@
 
 /* ============================================================
    PTP — interactions II
-   Demo planner · destinations · reviews · pricing · FAQ · forms
+   Demo planner · destinations · pricing · FAQ · app/store · forms
    ============================================================ */
 (function () {
   'use strict';
@@ -614,7 +614,7 @@
       aiBubble.innerHTML = '<span class="typing" aria-label="PTP is thinking"><i></i><i></i><i></i></span>';
       await wait(reduce ? 0 : 700);
       var reply = /day|swap|move|change|rain|late|cancel/i.test(val)
-        ? 'In the live app I’d rebuild that day in about two seconds — weather, transit and opening hours included. Join the beta and I’ll do it for real.'
+        ? 'In the live app I’d rebuild that day in about two seconds — weather, transit and opening hours included. Get the app and I’ll do it for real.'
         : 'Good ask. In the live app that becomes a day-by-day plan with real costs. Try Kyoto, Paris or Lisbon above to see the structure.';
       aiBubble.textContent = reply;
       if (chatScroll) chatScroll.scrollTop = chatScroll.scrollHeight;
@@ -689,87 +689,6 @@
     });
   });
 
-  /* ---------- reviews carousel ---------- */
-  var track = $('#quotesTrack');
-  var dotsWrap = $('#quoteDots');
-  var qPrev = $('#quotePrev');
-  var qNext = $('#quoteNext');
-  var qIndex = 0;
-
-  function perView() {
-    if (window.innerWidth <= 760) return 1;
-    if (window.innerWidth <= 980) return 2;
-    return 3;
-  }
-  function cardStep() {
-    if (!track) return 0;
-    var card = track.querySelector('.quote');
-    if (!card) return 0;
-    var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
-    return card.getBoundingClientRect().width + gap;
-  }
-  function pages() {
-    if (!track) return 1;
-    return Math.max(1, track.children.length - perView() + 1);
-  }
-  function goTo(i) {
-    if (!track) return;
-    var max = pages() - 1;
-    qIndex = Math.max(0, Math.min(max, i));
-    track.scrollTo({ left: qIndex * cardStep(), behavior: reduce ? 'auto' : 'smooth' });
-  }
-  function paintDots() {
-    if (!dotsWrap) return;
-    $$('button', dotsWrap).forEach(function (b, i) {
-      b.classList.toggle('is-on', i === qIndex);
-      b.setAttribute('aria-current', String(i === qIndex));
-    });
-    if (qPrev) qPrev.disabled = qIndex <= 0;
-    if (qNext) qNext.disabled = qIndex >= pages() - 1;
-  }
-  function buildDots() {
-    if (!dotsWrap || !track) return;
-    dotsWrap.innerHTML = '';
-    for (var i = 0; i < pages(); i++) {
-      (function (n) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', 'Go to review page ' + (n + 1));
-        b.addEventListener('click', function () { goTo(n); });
-        dotsWrap.appendChild(b);
-      })(i);
-    }
-    if (qIndex > pages() - 1) qIndex = pages() - 1;
-    paintDots();
-  }
-  if (track) {
-    buildDots();
-    var onTrackScroll = function () {
-      var step = cardStep() || 1;
-      qIndex = Math.max(0, Math.min(pages() - 1, Math.round(track.scrollLeft / step)));
-      paintDots();
-    };
-    track.addEventListener('scroll', debounce(onTrackScroll, 60), { passive: true });
-    if (qPrev) qPrev.addEventListener('click', function () { goTo(qIndex - 1); });
-    if (qNext) qNext.addEventListener('click', function () { goTo(qIndex + 1); });
-
-    var quotesVisible = false;
-    var quotesSection = $('.quotes');
-    if (quotesSection && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { quotesVisible = en.isIntersecting; });
-      }, { threshold: 0.2 }).observe(quotesSection);
-    } else {
-      quotesVisible = true;
-    }
-
-    var autoplay = !reduce ? setInterval(function () {
-      if (!quotesVisible || document.hidden || track.matches(':hover') || track.contains(document.activeElement)) return;
-      goTo(qIndex >= pages() - 1 ? 0 : qIndex + 1);
-    }, 6000) : null;
-    window.addEventListener('resize', debounce(function () { buildDots(); }, 220));
-  }
-
   /* ---------- pricing toggle ---------- */
   var billToggle = $('#billingToggle');
   var amounts = $$('.plan__amount');
@@ -838,19 +757,26 @@
       var old = btn ? btn.innerHTML : '';
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = 'Reserving…';
+        btn.innerHTML = 'Sending…';
       }
       await wait(reduce ? 0 : 750);
       form.hidden = true;
       if (success) success.hidden = false;
       if (note) note.hidden = true;
-      toast('You’re in — check your inbox.');
+      toast('You’re on the list — we’ll email the link when the app ships.');
       if (btn) {
         btn.disabled = false;
         btn.innerHTML = old;
       }
     });
   }
+
+  /* ---------- store buttons ---------- */
+  $$('.store-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toast(btn.getAttribute('data-store') + ' — coming soon. Leave your email and we’ll send the link.');
+    });
+  });
 
   /* ---------- placeholder links ---------- */
   $$('.soon').forEach(function (a) {
