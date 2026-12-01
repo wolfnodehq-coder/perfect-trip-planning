@@ -549,6 +549,19 @@
       foot_cookies: "Cookie",
       foot_access: "Khả năng tiếp cận",
       foot_tag: "Hướng dẫn viên du lịch, được xây dựng lại thành phần mềm.",
+      sub_product: "Lập kế hoạch, đặt chỗ, bản đồ, thanh toán và thay đổi trực tiếp thường nằm ở năm sản phẩm khác nhau.",
+      feat_title_1: "AI lập kế hoạch cả ngày, không phải danh sách liên kết",
+      feat_title_2: "Tự điều chỉnh lại khi bạn đang đứng dưới mưa",
+      feat_title_3: "Vé máy bay, khách sạn và vé tham quan trong một lần thanh toán",
+      feat_title_4: "Người hướng dẫn thực sự sống ở đó",
+      feat_title_5: "Một ví cho cả chuyến đi",
+      feat_title_6: "Hoạt động ở độ cao 30.000 ft — và khi pin còn 3%",
+      why_1: "Lập kế hoạch bị phân mảnh",
+      why_2: "AI cuối cùng có thể làm việc",
+      why_3: "Du lịch một mình đang bùng nổ",
+      biz_1: "Đăng ký",
+      biz_2: "Đặt chỗ",
+      biz_3: "Giữ chân",
     }
   };
 
