@@ -33,13 +33,26 @@ Any static server works (`python -m http.server`, `npx serve`, …). There is no
 
 ## Deploy
 
+Live at **https://www.perfecttripplanning.com/**.
+
 The repo ships with a GitHub Pages workflow (`.github/workflows/deploy.yml`).
 
 1. Push to `main`.
 2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 3. The next push deploys automatically.
 
-> If you host on a custom domain, update `canonical`, `og:url`, `og:image`, `twitter:image`, `robots.txt` and `sitemap.xml`.
+The custom domain is set in **Settings → Pages → Custom domain** and mirrored by the `CNAME` file at the repo root (the workflow copies it into the published artifact).
+
+> If you ever change the domain, update `CNAME`, `canonical`, `og:url`, `og:image`, `twitter:image`, `robots.txt` and `sitemap.xml`.
+
+### DNS setup (GoDaddy)
+
+| Record | Name | Value |
+| --- | --- | --- |
+| CNAME | `www` | `wolfnodehq-coder.github.io` |
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+
+`www` is the canonical host. With the apex A records pointing at GitHub, `perfecttripplanning.com` redirects to `https://www.perfecttripplanning.com/`. Delete any GoDaddy domain-forwarding/parking rule for the apex — it currently sends the bare domain to a parked `/lander` page.
 
 ### Cache busting
 

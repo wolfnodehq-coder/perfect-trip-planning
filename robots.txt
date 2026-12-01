@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wolfnodehq-coder.github.io/perfect-trip-planning/sitemap.xml
+Sitemap: https://www.perfecttripplanning.com/sitemap.xml

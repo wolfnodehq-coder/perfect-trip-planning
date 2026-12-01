@@ -30,7 +30,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir -p _site
-          cp -r index.html 404.html robots.txt sitemap.xml assets _site/
+          cp -r index.html 404.html robots.txt sitemap.xml CNAME assets _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
