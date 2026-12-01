@@ -439,6 +439,22 @@
   }
 
   /* ---------- demo data ---------- */
+
+  function smartReply(text) {
+    var t = (text || "").toLowerCase();
+    if (t.includes("cheap") || t.includes("budget") || t.includes("less") || t.includes("lower"))
+      return "Trimmed the pricier stops and kept the strongest experiences. New total is lower — want me to lock this version in?";
+    if (t.includes("food") || t.includes("market") || t.includes("eat") || t.includes("restaurant"))
+      return "Added a proper food day with a morning market and two strong local spots. Timing stays walkable.";
+    if (t.includes("rain") || t.includes("weather") || t.includes("indoor"))
+      return "Moved the outdoor-heavy day and kept solid indoor options ready. The plan still flows.";
+    if (t.includes("slow") || t.includes("relax") || t.includes("less rushed") || t.includes("more time"))
+      return "Opened up the afternoons and removed one rushed transfer. It feels calmer now.";
+    if (t.includes("night") || t.includes("evening") || t.includes("sunset"))
+      return "Shifted a couple of stops later so you get the better light and quieter streets.";
+    return "Updated the plan around that. The flow is tighter and the costs stayed in range. Want me to adjust anything else?";
+  }
+
   var TRIPS = {
     kyoto: {
       meta: 'Kyoto · 6 days · $1,840',
@@ -665,9 +681,11 @@
       if (!aiBubble) return;
       aiBubble.innerHTML = '<span class="typing" aria-label="PTP is thinking"><i></i><i></i><i></i></span>';
       await wait(reduce ? 0 : 700);
-      var reply = /day|swap|move|change|rain|late|cancel/i.test(val)
-        ? 'In the live app I’d rebuild that day in about two seconds — weather, transit and opening hours included. Get the app and I’ll do it for real.'
-        : 'Good ask. In the live app that becomes a day-by-day plan with real costs. Try Kyoto, Paris or Lisbon above to see the structure.';
+      var reply = (typeof smartReply === "function")
+        ? smartReply(val)
+        : (/day|swap|move|change|rain|late|cancel/i.test(val)
+          ? 'In the live app I’d rebuild that day in about two seconds — weather, transit and opening hours included. Get the app and I’ll do it for real.'
+          : 'Good ask. In the live app that becomes a day-by-day plan with real costs. Try Kyoto, Paris or Lisbon above to see the structure.');
       aiBubble.textContent = reply;
       if (chatScroll) chatScroll.scrollTop = chatScroll.scrollHeight;
     });
