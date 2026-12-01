@@ -1,1 +1,1235 @@
-$(cat /tmp/index_fixed.html)
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PTP — The travel super-app</title>
+<meta name="description" content="PTP plans, books and guides the whole trip in one app — flights, hotels, activities, maps and payments, with an AI guide that knows the city like someone who lives there.">
+<meta name="theme-color" content="#05060F">
+<meta name="ptp-build" content="v2.2">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://www.perfecttripplanning.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTP">
+<meta property="og:title" content="PTP — The travel super-app">
+<meta property="og:description" content="One app for the whole trip: planned, booked and guided by an AI that knows the city like a local.">
+<meta property="og:url" content="https://www.perfecttripplanning.com/">
+<meta property="og:image" content="https://www.perfecttripplanning.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PTP — the travel super-app. Your own local guide, everywhere.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PTP — The travel super-app">
+<meta name="twitter:description" content="One app for the whole trip: planned, booked and guided by an AI that knows the city like a local.">
+<meta name="twitter:image" content="https://www.perfecttripplanning.com/assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<link rel="preload" as="image" href="assets/img/dest/amalfi.jpg?v=5" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
+<script>
+  try {
+    var t = localStorage.getItem('ptp-theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#F7F5F0' : '#05060F');
+    }
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PTP",
+  "alternateName": "Perfect Trip Planning",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Web, iOS, Android",
+  "description": "A travel super-app that plans, books and guides a whole trip in one place, with an AI guide that knows the city like a local.",
+  "url": "https://www.perfecttripplanning.com/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__mark" data-logo></span>
+    <div class="loader__bar"><i></i></div>
+    <p class="loader__text">Plotting your next trip…</p>
+  </div>
+</div>
+
+<!-- ICON SPRITE -->
+<svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset=".5" stop-color="#5B7CFF"/>
+      <stop offset="1" stop-color="#3BE0FF"/>
+    </linearGradient>
+    <linearGradient id="logoGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC46B"/>
+      <stop offset="1" stop-color="#FF6E9C"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.4v13.2L19 12 8.5 5.4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5 12.9 9l5.6 1.9-5.6 1.9L11 18.4l-1.9-5.6L3.5 10.9 9.1 9 11 3.5Z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13.5" rx="3.2"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2.2"/><circle cx="18.5" cy="5.5" r="2.2"/><path d="M7.7 18.5h4.8a4 4 0 0 0 4-4v-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16.2 5.3a3 3 0 0 1 0 5.9M17.5 14.5a6 6 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.6c0 4.4-3 8-7 9.4-4-1.4-7-5-7-9.4V6l7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.4l2.7 5.5 6 .9-4.4 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.3 9.8l6-.9L12 3.4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.6 8.6 0 1 1 9.4 4 7 7 0 0 0 20 14.6Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13h5.2L9 22l9-11.5h-5.2L13 2Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4S3.6 15 3.6 9.4a4.8 4.8 0 0 1 8.4-2.9 4.8 4.8 0 0 1 8.4 2.9C20.4 15 12 20.4 12 20.4Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.4 13.9 3.2 11.4l.9-1.9 7 .7 4.5-4.7a1.6 1.6 0 0 1 2.3 2.3l-4.7 4.5.7 7-1.9.9-2.5-7.2Z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.2 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.5-1-2.5-3.4Z"/><path d="M14 5.7c.6-.8 1-1.9.9-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.5 2.9-1.3Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20.5 4l-7.2 16.4-2.6-6.6L4 12Z"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav__inner container">
+    <a class="brand" href="#top" aria-label="PTP — home">
+      <span class="brand__mark" data-logo></span>
+      <span class="brand__word">PTP<span class="brand__dot">.</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#features" data-nav>Product</a>
+      <a href="#guide" data-nav>The guide</a>
+      <a href="#demo" data-nav>Demo</a>
+      <a href="#app" data-nav>The app</a>
+      <a href="#pricing" data-nav>Pricing</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm nav__cta" href="#waitlist">Get the app</a>
+      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__top container">
+    <a class="brand" href="#top" aria-label="PTP — home">
+      <span class="brand__mark" data-logo></span>
+      <span class="brand__word">PTP<span class="brand__dot">.</span></span>
+    </a>
+    <button class="icon-btn" id="menuClose" type="button" aria-label="Close menu">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu__nav container" aria-label="Mobile">
+    <a href="#features"><span>01</span>Product</a>
+    <a href="#guide"><span>02</span>The guide</a>
+    <a href="#how"><span>03</span>How it works</a>
+    <a href="#demo"><span>04</span>Live demo</a>
+    <a href="#app"><span>05</span>The app</a>
+    <a href="#pricing"><span>06</span>Pricing</a>
+  </nav>
+  <div class="mobile-menu__foot container">
+    <a class="btn btn--primary btn--lg" href="#waitlist">Get the app <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p>Private beta · iOS &amp; Android</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__photo">
+        <img src="assets/img/dest/amalfi.jpg?v=5" alt="" width="900" height="598" fetchpriority="high" decoding="async">
+      </div>
+      <div class="blob blob--violet" data-parallax="0.12"></div>
+      <div class="blob blob--cyan" data-parallax="-0.08"></div>
+      <div class="blob blob--rose" data-parallax="0.05"></div>
+      <canvas id="stars"></canvas>
+      <div class="grid-lines"></div>
+      <svg class="hero__routes" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path class="route route--1" d="M-40 620C220 560 300 300 620 330s420 250 900 120"/>
+        <path class="route route--2" d="M-20 220C260 300 420 120 700 190s380 330 800 250"/>
+        <circle class="route-dot" cx="620" cy="330" r="4"/>
+        <circle class="route-dot" cx="700" cy="190" r="3"/>
+      </svg>
+    </div>
+
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <a class="pill reveal" href="#waitlist">
+          <span class="pill__dot"></span>
+          The travel super-app · Private beta
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+
+        <h1 class="display hero__title">
+          <span class="line"><span>Your own</span></span>
+          <span class="line"><span><em>local guide</em>,</span></span>
+          <span class="line"><span>everywhere.</span></span>
+        </h1>
+
+        <p class="lede reveal" style="--d:2">
+          PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide.
+        </p>
+
+        <div class="hero__cta reveal" style="--d:3">
+          <a class="btn btn--primary btn--lg magnetic" href="#waitlist">
+            Get the app
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#demo">
+            <span class="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+            See it plan
+          </a>
+        </div>
+
+        <div class="proof reveal" style="--d:4">
+          <div class="proof__avatars" aria-hidden="true">
+            <span class="av av--1">M</span>
+            <span class="av av--2">J</span>
+            <span class="av av--3">A</span>
+            <span class="av av--4">T</span>
+          </div>
+          <p><strong>Early access</strong> · Private beta open
+            <span class="proof__sep" aria-hidden="true"></span>
+            <span class="proof__stars" aria-label="Rated 4.9 out of 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            </span>
+            <span class="proof__score">4.9</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal" style="--d:3">
+        <div class="mock" id="mock">
+          <div class="mock__halo" aria-hidden="true"></div>
+
+          <div class="mock__card">
+            <div class="mock__bar">
+              <span class="mock__logo"><span data-logo></span> PTP</span>
+              <span class="mock__where"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Kyoto, Japan</span>
+              <span class="mock__day">Day 3<em>/7</em></span>
+            </div>
+
+            <div class="mock__scene">
+              <img class="mock__scene-img" src="assets/img/dest/kyoto.jpg?v=5" alt="" width="900" height="600" loading="eager" decoding="async">
+              <span class="mock__scene-tag">Higashiyama · 6:40 PM</span>
+              <span class="mock__scene-badge"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Sunset slot added</span>
+            </div>
+
+            <ul class="mock__list">
+              <li>
+                <time>08:00</time>
+                <div><h4>Fushimi Inari, before the crowds</h4><p>Torii trail · 2h · 18 min by train</p></div>
+                <span class="tag tag--free">Free</span>
+              </li>
+              <li>
+                <time>12:30</time>
+                <div><h4>Nishiki Market lunch</h4><p>Standing bites · 6 stops · 15 min walk</p></div>
+                <span class="tag">$14</span>
+              </li>
+              <li>
+                <time>15:00</time>
+                <div><h4>Tea ceremony, Gion</h4><p>Private, 90 min · booked</p></div>
+                <span class="tag tag--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Held</span>
+              </li>
+            </ul>
+
+            <div class="mock__ai">
+              <span class="mock__ai-ico"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+              <p><strong>Rerouted for rain</strong> — Arashiyama moved to day 5, tea kept indoors.</p>
+              <span class="mock__ai-time">2s</span>
+            </div>
+          </div>
+
+          <div class="mock__chip mock__chip--budget">
+            <span class="chip-label">Trip budget</span>
+            <strong>$1,840</strong>
+            <div class="spark">
+              <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:70%"></i>
+            </div>
+            <span class="chip-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> $240 under</span>
+          </div>
+
+          <div class="mock__chip mock__chip--weather">
+            <span class="weather-ico" aria-hidden="true">☂</span>
+            <div><strong>18°</strong><span>Light rain · 4 PM</span></div>
+          </div>
+
+          <div class="mock__chip mock__chip--saved">
+            <span class="mock__chip-ico"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <div><strong>Saved 3h 40m</strong><span>vs. manual planning</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__cue" aria-hidden="true"><span></span>Scroll</div>
+  </section>
+
+  <!-- TICKER -->
+  <section class="ticker" aria-label="Example trips">
+    <p class="ticker__label">One guide · 142 cities</p>
+    <div class="ticker__track">
+      <div class="ticker__row">
+        <span class="tick"><b>Kyoto</b> · 6 days</span>
+        <span class="tick"><b>Lisbon</b> · 4 days</span>
+        <span class="tick"><b>Reykjavík</b> · 5 days</span>
+        <span class="tick"><b>Oaxaca</b> · 7 days</span>
+        <span class="tick"><b>Amalfi</b> · 3 days</span>
+        <span class="tick"><b>Hanoi</b> · 8 days</span>
+        <span class="tick"><b>Marrakech</b> · 5 days</span>
+        <span class="tick"><b>Banff</b> · 6 days</span>
+        <span class="tick"><b>Seoul</b> · 4 days</span>
+        <span class="tick"><b>Crete</b> · 7 days</span>
+        <span class="tick"><b>Mexico City</b> · 5 days</span>
+        <span class="tick"><b>Oslo</b> · 3 days</span>
+        <span class="tick"><b>Kyoto</b> · 6 days</span>
+        <span class="tick"><b>Lisbon</b> · 4 days</span>
+        <span class="tick"><b>Reykjavík</b> · 5 days</span>
+        <span class="tick"><b>Oaxaca</b> · 7 days</span>
+        <span class="tick"><b>Amalfi</b> · 3 days</span>
+        <span class="tick"><b>Hanoi</b> · 8 days</span>
+        <span class="tick"><b>Marrakech</b> · 5 days</span>
+        <span class="tick"><b>Banff</b> · 6 days</span>
+        <span class="tick"><b>Seoul</b> · 4 days</span>
+        <span class="tick"><b>Crete</b> · 7 days</span>
+        <span class="tick"><b>Mexico City</b> · 5 days</span>
+        <span class="tick"><b>Oslo</b> · 3 days</span>
+      </div>
+      <div class="ticker__row ticker__row--reverse" aria-hidden="true">
+        <span class="tick"><b>Tokyo</b> · 6 days</span>
+        <span class="tick"><b>Paris</b> · 5 days</span>
+        <span class="tick"><b>Tulum</b> · 4 days</span>
+        <span class="tick"><b>Cape Town</b> · 9 days</span>
+        <span class="tick"><b>Copenhagen</b> · 4 days</span>
+        <span class="tick"><b>Bali</b> · 10 days</span>
+        <span class="tick"><b>New York</b> · 3 days</span>
+        <span class="tick"><b>Patagonia</b> · 11 days</span>
+        <span class="tick"><b>Istanbul</b> · 5 days</span>
+        <span class="tick"><b>Santorini</b> · 4 days</span>
+        <span class="tick"><b>Tokyo</b> · 6 days</span>
+        <span class="tick"><b>Paris</b> · 5 days</span>
+        <span class="tick"><b>Tulum</b> · 4 days</span>
+        <span class="tick"><b>Cape Town</b> · 9 days</span>
+        <span class="tick"><b>Copenhagen</b> · 4 days</span>
+        <span class="tick"><b>Bali</b> · 10 days</span>
+        <span class="tick"><b>New York</b> · 3 days</span>
+        <span class="tick"><b>Patagonia</b> · 11 days</span>
+        <span class="tick"><b>Istanbul</b> · 5 days</span>
+        <span class="tick"><b>Santorini</b> · 4 days</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The product</span>
+        <h2 class="h2">Everything a trip needs. <em>One app.</em></h2>
+        <p class="sub">Planning, booking, maps, payments and live changes usually live in five different products. PTP is the one place they all happen — with the same guide across all of it.</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento__card bento__card--a spot reveal">
+          <div class="bento__body">
+            <span class="bento__ico"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span>
+            <h3>AI plans the whole day, not a link dump</h3>
+            <p>Sequenced by neighbourhood, opening hours and transit time. Mornings where mornings belong, long lunches where they should be.</p>
+          </div>
+          <div class="bento__viz">
+            <div class="viz-days">
+              <div class="viz-day"><span>Day 1</span><b>Gion → Nishiki → Pontochō</b><i>6h 20m</i></div>
+              <div class="viz-day"><span>Day 2</span><b>Arashiyama at sunrise</b><i>4h 10m</i></div>
+              <div class="viz-day viz-day--ghost"><span>Day 3</span><b>Rain plan, ready</b><i>auto</i></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--b spot reveal" style="--d:1">
+          <div class="bento__body">
+            <span class="bento__ico bento__ico--rose"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <h3>It re-plans while you're standing in the rain</h3>
+            <p>A museum closes, a train is late, the queue is 90 minutes. Ask once — or let it notice — and the rest of the day rebuilds, bookings included.</p>
+          </div>
+          <div class="bento__viz">
+            <div class="viz-reroute">
+              <span class="viz-weather"><i aria-hidden="true">☂</i> Rain at 15:00</span>
+              <svg class="viz-loop" viewBox="0 0 220 64" fill="none" aria-hidden="true">
+                <path d="M8 52C52 52 54 14 104 14s52 34 108 20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+                <circle cx="8" cy="52" r="3" fill="currentColor"/><circle cx="212" cy="34" r="3" fill="currentColor"/>
+              </svg>
+              <span class="viz-swap"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Day 3 rebuilt in 1.2s</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--c spot reveal">
+          <div class="bento__body">
+            <span class="bento__ico bento__ico--amber"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+            <h3>Flights, hotels and tickets in one checkout</h3>
+            <p>Real inventory, real prices, one confirmation. No fourteen tabs, no re-typing your card.</p>
+          </div>
+          <div class="bento__viz">
+            <div class="viz-book">
+              <div class="viz-book__row">
+                <span class="viz-book__ico"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+                <div><b>HND → KIX</b><span>2 travellers · ANA</span></div><em>$184</em>
+              </div>
+              <div class="viz-book__row">
+                <span class="viz-book__ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                <div><b>Machiya, Gion</b><span>4 nights · free cancellation</span></div><em>$612</em>
+              </div>
+              <div class="viz-book__row">
+                <span class="viz-book__ico"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+                <div><b>Tea ceremony</b><span>2 seats · 4:30 PM</span></div><em>$48</em>
+              </div>
+              <div class="viz-book__total">
+                <span>One checkout</span><strong>$844</strong>
+                <i class="viz-book__ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--d spot reveal" style="--d:1">
+          <div class="bento__body">
+            <span class="bento__ico bento__ico--mint"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>A guide who actually lives there</h3>
+            <p>Opening hours, queue patterns, the six-seat izakaya. Picks come from people who walk these streets — never a scraped top ten.</p>
+          </div>
+          <div class="bento__viz">
+            <div class="viz-map">
+              <svg viewBox="0 0 240 120" fill="none" aria-hidden="true">
+                <path d="M-10 34 80 22l52 26 118-18M18 120 44 60l60-18 30 60M120 4v38l42 40M0 78l60 10 34-32 80 22 76-8" stroke="currentColor" stroke-width="1" opacity=".28"/>
+                <circle cx="82" cy="52" r="26" fill="currentColor" opacity=".06"/>
+              </svg>
+              <span class="pin pin--1"></span>
+              <span class="pin pin--2"></span>
+              <span class="pin pin--3"></span>
+              <span class="viz-map__card"><strong>Izakaya Kappa</strong><span>6 seats · 4 min walk</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--e spot reveal" style="--d:2">
+          <div class="bento__body">
+            <span class="bento__ico bento__ico--violet"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+            <h3>One wallet for the whole trip</h3>
+            <p>Know what's left before you spend it, split with friends, and keep every receipt in one place.</p>
+          </div>
+          <div class="bento__viz">
+            <div class="viz-budget">
+              <div class="viz-budget__top"><strong>$1,840</strong><span>of $2,080</span></div>
+              <div class="viz-bar"><i style="--w:35%;--c:var(--violet)"></i><i style="--w:25%;--c:var(--indigo)"></i><i style="--w:18%;--c:var(--cyan)"></i><i style="--w:10%;--c:var(--amber)"></i></div>
+              <ul class="viz-legend">
+                <li><i style="--c:var(--violet)"></i>Stay</li>
+                <li><i style="--c:var(--indigo)"></i>Food</li>
+                <li><i style="--c:var(--cyan)"></i>Do</li>
+                <li><i style="--c:var(--amber)"></i>Transit</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--f spot reveal">
+          <div class="bento__body">
+            <span class="bento__ico bento__ico--cyan"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+            <h3>Works at 30,000 ft — and at 3% battery</h3>
+            <p>Maps, tickets and the full plan cached on your phone. Land, and keep moving — no roaming bill, no panic at the taxi rank.</p>
+          </div>
+          <div class="bento__viz">
+            <div class="viz-offline">
+              <div class="viz-offline__top"><span>Offline pack</span><b>Kyoto · 248 MB</b></div>
+              <div class="viz-offline__bar"><i></i></div>
+              <div class="viz-offline__meta"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Maps</span><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Tickets</span><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Plan</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE GUIDE -->
+  <section class="section guide" id="guide">
+    <div class="container guide__grid">
+      <div class="guide__copy reveal">
+        <span class="eyebrow">The guide</span>
+        <h2 class="h2">Not a search engine. <em>A guide.</em></h2>
+        <p class="sub">Ask it anything, in your own words. It answers with a plan — then does the boring part: holding the table, moving the museum, finding the pharmacy that's still open at eleven.</p>
+
+        <ul class="guide__list">
+          <li>
+            <span class="guide__ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div><h3>Knows the city, hour by hour</h3><p>Which temple is empty at 6:40am. Which market shuts at two. Which street you'd rather not walk after dark.</p></div>
+          </li>
+          <li>
+            <span class="guide__ico"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <div><h3>Acts, not just answers</h3><p>It holds the table, buys the ticket, moves the booking. You get a confirmation, not a paragraph.</p></div>
+          </li>
+          <li>
+            <span class="guide__ico"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <div><h3>Remembers how you travel</h3><p>Slow mornings, no queues, one great meal a day. Every trip starts closer to right.</p></div>
+          </li>
+        </ul>
+
+        <p class="guide__note">Built to replace the tour guide — not the joy of getting a little lost.</p>
+      </div>
+
+      <div class="guide__visual reveal" style="--d:1">
+        <div class="guide-card">
+          <div class="guide-card__bar">
+            <span class="guide-card__who"><span class="guide-card__avatar"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span> PTP guide</span>
+            <span class="guide-card__where">Kyoto · Day 3</span>
+          </div>
+
+          <div class="guide-card__body">
+            <div class="guide-msg guide-msg--me"><p>Rain's coming at 4. What now?</p></div>
+
+            <div class="guide-msg guide-msg--ai">
+              <p>Moved the garden to tomorrow morning — it's better in sun anyway. Kept your tea ceremony indoors at 4:30, and the counter seat at 8 is confirmed.</p>
+            </div>
+
+            <div class="guide-card__chips">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 2 changes</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> $0 extra</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 1.9s</span>
+            </div>
+
+            <div class="guide-msg guide-msg--ai">
+              <p>Also: the pharmacy on Shijō is open until 11 if you still need something.</p>
+            </div>
+          </div>
+
+          <div class="guide-card__foot">
+            <span class="guide-card__pulse" aria-hidden="true"></span>
+            Guide online · usually replies in about 2s
+          </div>
+        </div>
+
+        <div class="guide-pin" aria-hidden="true">
+          <span class="guide-pin__map"></span>
+          <div><strong>Next stop · 6 min walk</strong><span>Kennin-ji, south gate</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 class="h2">Say it. It's planned. <em>You go.</em></h2>
+        <p class="sub">No forty-field form, no comparison tabs. One conversation that ends with a booked trip — and a guide waiting on the other side.</p>
+      </div>
+
+      <div class="steps">
+        <div class="steps__line" aria-hidden="true"><i></i></div>
+
+        <article class="step reveal">
+          <div class="step__num">01</div>
+          <h3>Say where and when</h3>
+          <p>“Five days in March, somewhere warm, under $2k, and I'd rather walk than join a tour.” That's genuinely enough.</p>
+          <div class="step__viz">
+            <div class="viz-prompt">
+              <span class="viz-prompt__label">You</span>
+              <p>5 days in March, somewhere warm, under $2k. Long walks, no tours.<span class="caret" aria-hidden="true"></span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step reveal" style="--d:1">
+          <div class="step__num">02</div>
+          <h3>It plans and books</h3>
+          <p>A day-by-day itinerary with real prices. Approve it once and PTP books the flight, the room and the tickets.</p>
+          <div class="step__viz">
+            <div class="viz-chips">
+              <span class="viz-chip is-on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Solo trip</span>
+              <span class="viz-chip is-on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Walkable</span>
+              <span class="viz-chip">Nightlife</span>
+              <span class="viz-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="step reveal" style="--d:2">
+          <div class="step__num">03</div>
+          <h3>It guides you there</h3>
+          <p>Turn-by-turn on foot, maps that work offline, and a guide that re-plans the moment the day changes.</p>
+          <div class="step__viz">
+            <div class="viz-adaptive">
+              <svg viewBox="0 0 220 96" fill="none" aria-hidden="true">
+                <path d="M14 78h48a26 26 0 0 0 26-26V30a20 20 0 0 1 20-20h92" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5" stroke-linecap="round" opacity=".5"/>
+                <circle cx="14" cy="78" r="4" fill="currentColor"/>
+                <circle cx="200" cy="10" r="4" fill="currentColor"/>
+              </svg>
+              <span class="viz-adaptive__tag"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg> Day 4 · adjusted</span>
+              <span class="viz-adaptive__note">Rain until 13:00 · indoor market first</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="section demo" id="demo">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Live demo</span>
+        <h2 class="h2">Watch the guide plan a trip in <em>eight seconds</em>.</h2>
+        <p class="sub">The real planning flow, compressed. Pick a city and watch one sentence become a day-by-day plan with costs — then ask it to change something.</p>
+      </div>
+
+      <div class="demo__shell reveal" id="demoShell">
+        <div class="demo__window">
+          <div class="demo__topbar">
+            <span class="demo__brand"><span class="demo__status"></span> PTP planner</span>
+            <div class="demo__cities" role="group" aria-label="Choose a demo city">
+              <button type="button" data-city="kyoto" aria-pressed="true">Kyoto</button>
+              <button type="button" data-city="paris" aria-pressed="false">Paris</button>
+              <button type="button" data-city="lisbon" aria-pressed="false">Lisbon</button>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="chat__scroll" id="chatScroll" aria-live="polite"></div>
+
+            <form class="chat__composer" id="demoForm">
+              <label class="sr-only" for="demoInput">Ask PTP to change something</label>
+              <input id="demoInput" type="text" placeholder="Ask for anything — “swap day 4 for a day trip”" autocomplete="off">
+              <button type="submit" aria-label="Send message">
+                <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <aside class="demo__plan" aria-label="Generated itinerary">
+          <div class="demo__plan-head">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg> Generated plan</span>
+            <span id="planMeta">Kyoto · 6 days · $1,840</span>
+          </div>
+
+          <div class="daytabs" id="dayTabs" role="tablist" aria-label="Trip days">
+            <button type="button" role="tab" aria-selected="true" data-day="0">Day 1</button>
+            <button type="button" role="tab" aria-selected="false" data-day="1">Day 2</button>
+            <button type="button" role="tab" aria-selected="false" data-day="2">Day 3</button>
+          </div>
+
+          <div class="daylist" id="dayList">
+            <div class="daylist__head"><strong>Land &amp; east Kyoto</strong><span>~$0 booked</span></div>
+            <ul>
+              <li><time>10:30</time><div><h4>Check in, drop bags</h4><p>Machiya townhouse · Gion</p></div><span>—</span></li>
+              <li><time>12:30</time><div><h4>Nishiki Market lunch</h4><p>Six stalls, one very good tamagoyaki</p></div><span>$14</span></li>
+              <li><time>15:30</time><div><h4>Kennin-ji temple</h4><p>Quiet garden · 40 min</p></div><span>$5</span></li>
+              <li><time>19:00</time><div><h4>Pontochō alley dinner</h4><p>Counter seats · walk-in</p></div><span>$32</span></li>
+            </ul>
+          </div>
+
+          <div class="demo__plan-foot">
+            <button type="button" class="replay" id="replay">
+              <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Replay
+            </button>
+            <span>Illustrative demo</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section dests" id="destinations">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Coverage</span>
+        <h2 class="h2">142 cities. <em>One guide.</em></h2>
+        <p class="sub">Every destination ships with local opening hours, real prices, transit and the picks you'd get from a friend who lives there. Six of them below.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter destinations">
+        <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="city" aria-pressed="false">City</button>
+        <button type="button" class="filter" data-filter="coast" aria-pressed="false">Coast</button>
+        <button type="button" class="filter" data-filter="nature" aria-pressed="false">Nature</button>
+        <button type="button" class="filter" data-filter="culture" aria-pressed="false">Culture</button>
+      </div>
+
+      <div class="dest-grid" id="destGrid">
+        <article class="dest spot reveal" data-cat="culture">
+          <div class="dest__art">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/kyoto.jpg?v=4" alt="Vermilion torii gates at Fushimi Inari, Kyoto" width="900" height="600" loading="lazy" decoding="async">
+            <span class="dest__badge">Culture</span>
+            <button class="dest__fav" type="button" aria-label="Save Kyoto" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="dest__body">
+            <div class="dest__row">
+              <h3>Kyoto <span>Japan</span></h3>
+              <div class="dest__price"><strong>$1,840</strong><span>7 days</span></div>
+            </div>
+            <p>Torii gates at dawn, Nishiki market lunch, one perfect kaiseki.</p>
+            <div class="dest__meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 7 days</span><span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 4.9</span><span>Best Mar–May</span></div>
+          </div>
+        </article>
+
+        <article class="dest spot reveal" data-cat="city coast" style="--d:1">
+          <div class="dest__art">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/lisbon.jpg?v=4" alt="Lisbon rooftops and the Tagus river from a hillside viewpoint" width="900" height="466" loading="lazy" decoding="async">
+            <span class="dest__badge">City · Coast</span>
+            <button class="dest__fav" type="button" aria-label="Save Lisbon" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="dest__body">
+            <div class="dest__row">
+              <h3>Lisbon <span>Portugal</span></h3>
+              <div class="dest__price"><strong>$1,260</strong><span>4 days</span></div>
+            </div>
+            <p>Pastel de nata before nine, tram 28 backwards, sunset at Miradouro da Graça.</p>
+            <div class="dest__meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 4 days</span><span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 4.8</span><span>Best Apr–Jun</span></div>
+          </div>
+        </article>
+
+        <article class="dest spot reveal" data-cat="nature" style="--d:2">
+          <div class="dest__art">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/reykjavik.jpg?v=4" alt="Hallgrímskirkja and downtown Reykjavík lit up at night" width="900" height="600" loading="lazy" decoding="async">
+            <span class="dest__badge">Nature</span>
+            <button class="dest__fav" type="button" aria-label="Save Reykjavík" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="dest__body">
+            <div class="dest__row">
+              <h3>Reykjavík <span>Iceland</span></h3>
+              <div class="dest__price"><strong>$2,150</strong><span>5 days</span></div>
+            </div>
+            <p>Aurora on night two, a hot spring nobody Instagrams, cod that changes your week.</p>
+            <div class="dest__meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 5 days</span><span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 4.9</span><span>Best Sep–Mar</span></div>
+          </div>
+        </article>
+
+        <article class="dest spot reveal" data-cat="culture">
+          <div class="dest__art">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/marrakech.jpg?v=4" alt="Djemaa el-Fna square in Marrakech at dusk" width="900" height="600" loading="lazy" decoding="async">
+            <span class="dest__badge">Culture</span>
+            <button class="dest__fav" type="button" aria-label="Save Marrakech" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="dest__body">
+            <div class="dest__row">
+              <h3>Marrakech <span>Morocco</span></h3>
+              <div class="dest__price"><strong>$980</strong><span>5 days</span></div>
+            </div>
+            <p>Souks before the heat, a hammam that ruins all other hammams, mint tea at sunset.</p>
+            <div class="dest__meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 5 days</span><span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 4.8</span><span>Best Oct–Apr</span></div>
+          </div>
+        </article>
+
+        <article class="dest spot reveal" data-cat="coast" style="--d:1">
+          <div class="dest__art">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/amalfi.jpg?v=4" alt="Cliffside villages on the Amalfi Coast above the sea" width="900" height="598" loading="lazy" decoding="async">
+            <span class="dest__badge">Coast</span>
+            <button class="dest__fav" type="button" aria-label="Save Amalfi" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="dest__body">
+            <div class="dest__row">
+              <h3>Amalfi <span>Italy</span></h3>
+              <div class="dest__price"><strong>$2,480</strong><span>3 days</span></div>
+            </div>
+            <p>Lemon groves above the ferry stop, one long lunch, nowhere to be at four.</p>
+            <div class="dest__meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 3 days</span><span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 4.7</span><span>Best May–Sep</span></div>
+          </div>
+        </article>
+
+        <article class="dest spot reveal" data-cat="nature" style="--d:2">
+          <div class="dest__art">
+            <img class="dest__scene" data-img-parallax src="assets/img/dest/banff.jpg?v=4" alt="Moraine Lake and the Valley of the Ten Peaks at sunrise, Banff" width="900" height="582" loading="lazy" decoding="async">
+            <span class="dest__badge">Nature</span>
+            <button class="dest__fav" type="button" aria-label="Save Banff" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="dest__body">
+            <div class="dest__row">
+              <h3>Banff <span>Canada</span></h3>
+              <div class="dest__price"><strong>$1,690</strong><span>6 days</span></div>
+            </div>
+            <p>Moraine Lake at 6am, a soak at Banff Upper, elk on the drive home.</p>
+            <div class="dest__meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 6 days</span><span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 4.9</span><span>Best Jun–Sep</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="coverage reveal">
+        <div class="coverage__row">
+          <span><strong>142</strong> cities live</span>
+          <span><strong>31</strong> countries</span>
+          <span><strong>6</strong> languages</span>
+          <span><strong>+1</strong> new city every week</span>
+        </div>
+        <p class="coverage__note">The guide is city-agnostic by design. Each new destination is a data pack, not a new product — coverage compounds without headcount.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="PTP by the numbers">
+    <div class="container">
+      <p class="stats__label reveal">Early traction · private beta</p>
+    </div>
+    <div class="container stats__grid">
+      <div class="stat reveal">
+        <strong><span>Private</span></strong>
+        <span>trips planned</span>
+      </div>
+      <div class="stat reveal" style="--d:1">
+        <strong><span data-count="142">142</span></strong>
+        <span>destinations covered</span>
+      </div>
+      <div class="stat reveal" style="--d:2">
+        <strong><i>$</i><span data-count="312">312</span></strong>
+        <span>average saved per trip</span>
+      </div>
+      <div class="stat reveal" style="--d:3">
+        <strong><span data-count="4.9" data-decimals="1">4.9</span><i>/5</i></strong>
+        <span>average traveler rating</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE APP -->
+  <section class="section app-surfaces" id="app">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal">
+        <span class="eyebrow">The app</span>
+        <h2 class="h2">Four screens. <em>The whole trip.</em></h2>
+        <p class="sub">This is what ships: plan in the morning, book at lunch, navigate on foot, keep the receipts in one wallet. One product — not a bundle of integrations.</p>
+      </div>
+
+      <div class="surfaces reveal">
+        <article class="surface">
+          <div class="surface__phone">
+            <div class="surface__notch" aria-hidden="true"></div>
+            <div class="surface__screen">
+              <div class="sf-head"><span>Day 3 · Kyoto</span><b>Plan</b></div>
+              <div class="sf-day"><span>08:00</span><div><b>Fushimi Inari</b><em>before the crowds</em></div></div>
+              <div class="sf-day"><span>12:30</span><div><b>Nishiki Market</b><em>6 stalls · $14</em></div></div>
+              <div class="sf-day"><span>15:00</span><div><b>Tea ceremony</b><em>held · $24</em></div></div>
+              <div class="sf-day sf-day--ghost"><span>19:00</span><div><b>Pontochō</b><em>rain plan ready</em></div></div>
+              <div class="sf-cta">Open guide</div>
+            </div>
+          </div>
+          <h3>Plan</h3>
+          <p>The whole day, sequenced — with the backup already in it.</p>
+        </article>
+
+        <article class="surface">
+          <div class="surface__phone">
+            <div class="surface__notch" aria-hidden="true"></div>
+            <div class="surface__screen">
+              <div class="sf-head"><span>Checkout</span><b>Book</b></div>
+              <div class="sf-row"><div><b>Flight · HND → KIX</b><em>2 travellers</em></div><span>$184</span></div>
+              <div class="sf-row"><div><b>Machiya, Gion</b><em>4 nights</em></div><span>$612</span></div>
+              <div class="sf-row"><div><b>Tea ceremony</b><em>2 seats</em></div><span>$48</span></div>
+              <div class="sf-total"><span>Total</span><b>$844</b></div>
+              <div class="sf-cta">Pay with PTP</div>
+            </div>
+          </div>
+          <h3>Book</h3>
+          <p>Flights, stays and tickets in a single checkout.</p>
+        </article>
+
+        <article class="surface">
+          <div class="surface__phone">
+            <div class="surface__notch" aria-hidden="true"></div>
+            <div class="surface__screen">
+              <div class="sf-head"><span>6 min walk</span><b>Navigate</b></div>
+              <div class="sf-map">
+                <svg viewBox="0 0 220 150" fill="none" aria-hidden="true">
+                  <path d="M-4 118 60 96l44 18 52-40 70 12" stroke="currentColor" stroke-width="1" opacity=".25"/>
+                  <path d="M12 132C48 118 58 92 92 84s52 10 78-18" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+                  <circle cx="12" cy="132" r="4" fill="currentColor"/>
+                  <circle cx="170" cy="66" r="5" fill="currentColor"/>
+                </svg>
+                <span class="sf-map__tag">Next · Kennin-ji</span>
+              </div>
+              <div class="sf-row"><div><b>Turn right in 40m</b><em>then 320m on Shijō</em></div></div>
+              <div class="sf-cta">Start walking</div>
+            </div>
+          </div>
+          <h3>Navigate</h3>
+          <p>Walking routes, landmarks and offline maps that just work.</p>
+        </article>
+
+        <article class="surface">
+          <div class="surface__phone">
+            <div class="surface__notch" aria-hidden="true"></div>
+            <div class="surface__screen">
+              <div class="sf-head"><span>Trip wallet</span><b>Pay</b></div>
+              <div class="sf-wallet"><strong>$1,840</strong><span>of $2,080 spent</span></div>
+              <div class="sf-bar"><i style="--w:64%"></i></div>
+              <div class="sf-row"><div><b>Stay</b><em>4 nights</em></div><span>$612</span></div>
+              <div class="sf-row"><div><b>Food</b><em>9 stops</em></div><span>$284</span></div>
+              <div class="sf-row"><div><b>Split with 2</b><em>settled in app</em></div><span class="sf-ok">paid</span></div>
+            </div>
+          </div>
+          <h3>Pay</h3>
+          <p>One wallet for the trip. Split it without the group chat.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY NOW -->
+  <section class="section vision" id="vision">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Why now</span>
+        <h2 class="h2">Travel is still <em>forty tabs</em> and a group chat.</h2>
+        <p class="sub">The industry sold us search. Nobody sold us the trip. Three things changed enough to fix that properly.</p>
+      </div>
+
+      <div class="vision__grid">
+        <article class="vision__card reveal">
+          <span class="vision__num">01</span>
+          <h3>Planning is fragmented</h3>
+          <p>Flights on one site, stays on another, tickets somewhere else, and a spreadsheet holding it together. A single trip touches a dozen tabs.</p>
+        </article>
+        <article class="vision__card reveal" style="--d:1">
+          <span class="vision__num">02</span>
+          <h3>AI can finally do the work</h3>
+          <p>Models can read a city — hours, prices, distance, reviews — and act on it. Booking inventory is finally reachable by API. The planner is software now.</p>
+        </article>
+        <article class="vision__card reveal" style="--d:2">
+          <span class="vision__num">03</span>
+          <h3>Solo travel is booming</h3>
+          <p>More people travel alone than ever, and most of them don't want a tour bus. They want freedom without feeling lost.</p>
+        </article>
+      </div>
+
+      <div class="vision__bet reveal">
+        <span class="eyebrow eyebrow--center">Our bet</span>
+        <p>The tour guide doesn't disappear — <em>it becomes software.</em> One guide per traveller, in every city, for the price of a coffee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal">
+        <span class="eyebrow">Business model</span>
+        <h2 class="h2">Free to plan. <em>Paid to be guided.</em></h2>
+        <p class="sub">Subscription for the guide, take rate on what it books. Two revenue lines, one habit — the more someone travels, the more both grow.</p>
+      </div>
+
+      <div class="billing reveal">
+        <span class="billing__label" id="billMonthly">Monthly</span>
+        <button type="button" class="switch" id="billingToggle" role="switch" aria-checked="false" aria-labelledby="billYearly">
+          <i aria-hidden="true"></i>
+        </button>
+        <span class="billing__label" id="billYearly">Yearly <b>save 20%</b></span>
+      </div>
+
+      <div class="plans">
+        <article class="plan spot reveal">
+          <div class="plan__head">
+            <h3>Explorer</h3>
+            <p>Planning, free forever.</p>
+          </div>
+          <div class="plan__price">
+            <span class="plan__cur">$</span>
+            <strong class="plan__amount" data-monthly="0" data-yearly="0">0</strong>
+            <span class="plan__per" data-per>forever</span>
+          </div>
+          <a class="btn btn--ghost btn--full" href="#waitlist">Get the app</a>
+          <ul class="plan__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 3 trips a month</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Day-by-day itineraries</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Budget tracker &amp; splits</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Offline plan access</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Local picks layer</li>
+          </ul>
+        </article>
+
+        <article class="plan plan--featured spot reveal" style="--d:1">
+          <span class="plan__ribbon">Most popular</span>
+          <div class="plan__head">
+            <h3>Voyager</h3>
+            <p>The full AI guide.</p>
+          </div>
+          <div class="plan__price">
+            <span class="plan__cur">$</span>
+            <strong class="plan__amount" data-monthly="8" data-yearly="6">8</strong>
+            <span class="plan__per" data-per>/month</span>
+          </div>
+          <a class="btn btn--primary btn--full" href="#waitlist">Get the app</a>
+          <p class="plan__note">7 days free · cancel in two clicks</p>
+          <ul class="plan__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Everything in Explorer</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Unlimited trips</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Live re-planning &amp; alerts</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Group planning up to 8</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Local secrets layer</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Price-drop watch</li>
+          </ul>
+        </article>
+
+        <article class="plan spot reveal" style="--d:2">
+          <div class="plan__head">
+            <h3>Concierge</h3>
+            <p>Human backup on top.</p>
+          </div>
+          <div class="plan__price">
+            <span class="plan__cur">$</span>
+            <strong class="plan__amount" data-monthly="19" data-yearly="15">19</strong>
+            <span class="plan__per" data-per>/month</span>
+          </div>
+          <a class="btn btn--ghost btn--full" href="#waitlist">Get the app</a>
+          <p class="plan__note">Includes a human review</p>
+          <ul class="plan__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Everything in Voyager</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Human travel designer review</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Restaurant &amp; experience bookings</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Flight disruption watch</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 24/7 trip support</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Annual price hold</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="pricing__model reveal">
+        <div>
+          <span class="pricing__model-k">Subscriptions</span>
+          <p>The AI guide, priced monthly or yearly. Free tier keeps the top of the funnel wide.</p>
+        </div>
+        <div>
+          <span class="pricing__model-k">Bookings</span>
+          <p>Stays, flights and experiences booked in-app. Margin on volume, not on ads.</p>
+        </div>
+        <div>
+          <span class="pricing__model-k">Why it compounds</span>
+          <p>The guide learns each traveller. More trips means better plans, less churn, higher spend.</p>
+        </div>
+      </div>
+
+      <p class="pricing__fine reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        Cancel anytime · 30-day refund on annual plans · No card needed for Explorer
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container faq__grid">
+      <div class="faq__head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="h2">Good <em>questions</em>.</h2>
+        <p class="sub">The short version of the pitch — product, model, traction and the round. Anything else, we answer ourselves.</p>
+        <a class="link-arrow" href="mailto:investors@ptp.travel">Talk to the team <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="faq__list reveal" style="--d:1">
+        <div class="qa">
+          <h3><button type="button" class="qa__btn" aria-expanded="false" aria-controls="qa1" id="qa1b">What exactly is PTP?<span class="qa__ico" aria-hidden="true"></span></button></h3>
+          <div class="qa__panel" id="qa1" role="region" aria-labelledby="qa1b"><div><p>A travel super-app. One place to plan a trip, book the flight, hotel and tickets, navigate on foot, pay for it and change it in real time — with a single AI guide holding the whole thing together. Not a search engine with a chat box bolted on.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa__btn" aria-expanded="false" aria-controls="qa2" id="qa2b">How is the AI guide different from a chatbot?<span class="qa__ico" aria-hidden="true"></span></button></h3>
+          <div class="qa__panel" id="qa2" role="region" aria-labelledby="qa2b"><div><p>A chatbot writes paragraphs. PTP runs a planner: real opening hours, transit times, live availability, a budget that adds up — then it acts. It holds the table, buys the ticket, moves the booking, and rebuilds the day when the weather turns. It remembers how you travel between trips.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa__btn" aria-expanded="false" aria-controls="qa3" id="qa3b">Which parts are live today?<span class="qa__ico" aria-hidden="true"></span></button></h3>
+          <div class="qa__panel" id="qa3" role="region" aria-labelledby="qa3b"><div><p>Private beta on iOS and Android: AI planning, day-by-day itineraries, maps, wallet and live re-planning across 142 cities in 31 countries. Hotel, flight and activity booking is rolling out city by city. The guide is the product — inventory follows.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa__btn" aria-expanded="false" aria-controls="qa4" id="qa4b">How does PTP make money?<span class="qa__ico" aria-hidden="true"></span></button></h3>
+          <div class="qa__panel" id="qa4" role="region" aria-labelledby="qa4b"><div><p>Two lines. A subscription for the guide — free to plan, paid to be guided — and margin on stays, flights and experiences booked in the app. We don't sell placement and we don't sell traveller data. The incentive is a trip that goes well, because that's what brings people back.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa__btn" aria-expanded="false" aria-controls="qa5" id="qa5b">Why replace a tour guide instead of just listing places?<span class="qa__ico" aria-hidden="true"></span></button></h3>
+          <div class="qa__panel" id="qa5" role="region" aria-labelledby="qa5b"><div><p>A private guide costs $200–400 a day and serves one group. PTP gives one traveller the same local knowledge — hours, queues, prices, the six-seat counter — for the price of a coffee, in every city, updating in real time. It's the first time that service can scale without hiring the world.</p></div></div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" class="qa__btn" aria-expanded="false" aria-controls="qa6" id="qa6b">Are you raising?<span class="qa__ico" aria-hidden="true"></span></button></h3>
+          <div class="qa__panel" id="qa6" role="region" aria-labelledby="qa6b"><div><p>Yes — we're raising a seed round to expand booking coverage and city depth. If you invest in travel, marketplaces or applied AI, email <a href="mailto:investors@ptp.travel">investors@ptp.travel</a> and we'll send the deck and metrics.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO BAND -->
+  <section class="band" aria-label="Travel solo, arrive guided">
+    <div class="band__media" aria-hidden="true">
+      <img class="band__img" data-img-parallax src="assets/img/dest/wanderer.jpg?v=4" alt="" width="2000" height="1470" loading="lazy" decoding="async">
+    </div>
+    <div class="container band__inner reveal">
+      <p class="band__eyebrow">Travel solo · Arrive guided</p>
+      <h2 class="band__title">Go alone.<br>Arrive with a guide.</h2>
+      <p class="band__sub">No group tour. No crowded bus. Just you, the place, and a local intelligence that knows where to go next — and why.</p>
+      <a class="band__link" href="#guide">See how the guide works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta" id="waitlist">
+    <div class="container">
+      <div class="cta__card reveal">
+        <div class="cta__bg" aria-hidden="true">
+          <span class="cta__orb cta__orb--1"></span>
+          <span class="cta__orb cta__orb--2"></span>
+          <span class="cta__orb cta__orb--3"></span>
+          <span class="cta__ring cta__ring--1"></span>
+          <span class="cta__ring cta__ring--2"></span>
+        </div>
+
+        <span class="eyebrow eyebrow--center">Get the app</span>
+        <h2 class="cta__title">Your trip, <em>guided</em>.</h2>
+        <p class="cta__sub">PTP is in private beta on iOS and Android. The app lands here first — leave an email and we'll send the link the day it ships.</p>
+
+        <div class="store-btns">
+          <button class="store-btn" type="button" data-store="App Store">
+            <svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg>
+            <span><small>Coming soon to</small><b>App Store</b></span>
+          </button>
+          <button class="store-btn" type="button" data-store="Google Play">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            <span><small>Coming soon to</small><b>Google Play</b></span>
+          </button>
+        </div>
+
+        <form class="subscribe" id="waitlistForm" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@earth.com" required>
+          <button class="btn btn--primary" type="submit">
+            Notify me
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </form>
+        <p class="cta__fine" id="formNote">No card. No spam. One email when the app is live.</p>
+
+        <div class="cta__success" id="formSuccess" hidden>
+          <span class="cta__success-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><strong>You're on the list.</strong><p>We'll send the App Store and Google Play links the day they go live.</p></div>
+        </div>
+
+        <div class="cta__proof">
+          <span><strong>Investors</strong> — deck and metrics on request</span>
+          <a class="link-arrow" href="mailto:investors@ptp.travel">investors@ptp.travel <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="PTP — home">
+          <span class="brand__mark" data-logo></span>
+          <span class="brand__word">PTP<span class="brand__dot">.</span></span>
+        </a>
+        <p>The local guide,<br>in your pocket.</p>
+        <div class="footer__socials">
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="PTP on X">X</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="PTP on Instagram">IG</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="PTP on LinkedIn">in</a>
+          <a href="https://github.com/wolfnodehq-coder/perfect-trip-planning" target="_blank" rel="noopener noreferrer" aria-label="PTP on GitHub">GH</a>
+        </div>
+      </div>
+
+      <nav class="footer__cols" aria-label="Footer">
+        <div>
+          <h3>Product</h3>
+          <a href="#features">Product</a>
+          <a href="#guide">The guide</a>
+          <a href="#demo">Live demo</a>
+          <a href="#app">The app</a>
+          <a href="#destinations">Coverage</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="#vision">Why now</a>
+          <a href="mailto:investors@ptp.travel">Investors</a>
+          <a href="#" class="soon">Press kit</a>
+          <a href="#" class="soon">Careers</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="#faq">FAQ</a>
+          <a href="mailto:hello@ptp.travel">Contact</a>
+          <a href="#" class="soon">Help centre</a>
+          <a href="#" class="soon">Status</a>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <a href="#" class="soon">Privacy</a>
+          <a href="#" class="soon">Terms</a>
+          <a href="#" class="soon">Cookies</a>
+          <a href="#" class="soon">Accessibility</a>
+        </div>
+      </nav>
+    </div>
+
+    <p class="footer__credits">
+      Destination photography via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>:
+      Basile Morin (CC BY-SA 4.0), Deensel (CC BY 2.0), O. Pálsson (CC BY 3.0), Boris Macek (CC BY-SA 3.0),
+      Bruno Rijsman (CC BY-SA 2.0), David Zhang (CC BY-SA 2.0), Emily Mesner / NPS (public domain).
+    </p>
+
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> PTP — Perfect Trip Planning. All rights reserved.</p>
+      <p class="footer__tag">The tour guide, rebuilt as software. <span class="footer__build" id="buildTag">v2.2</span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="scroll-veil" aria-hidden="true"></div>
+
+<!-- MOBILE CTA BAR -->
+<div class="mobile-cta" id="mobileCta">
+  <div><strong>Get the app</strong><span>iOS &amp; Android · private beta</span></div>
+  <a class="btn btn--primary btn--sm" href="#waitlist">Get the app</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<script src="assets/js/app.js?v=5" defer></script>
+</body>
+</html>
