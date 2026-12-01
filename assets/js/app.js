@@ -417,7 +417,25 @@
       hero_1: "Your own",
       hero_2: "local guide",
       hero_3: "everywhere.",
-      hero_lede: "PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide."
+      hero_lede: "PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide.",
+      sec_product: "The product",
+      h_product: "Everything a trip needs. One app.",
+      sec_guide: "The guide",
+      h_guide: "Not a search engine. A guide.",
+      sec_how: "How it works",
+      h_how: "Say it. It's planned. You go.",
+      sec_demo: "Live demo",
+      h_demo: "Watch the guide plan a trip in eight seconds.",
+      sec_coverage: "Coverage",
+      h_coverage: "142 cities. One guide.",
+      sec_app: "The app",
+      h_app: "Four screens. The whole trip.",
+      sec_why: "Why now",
+      h_why: "Travel is still forty tabs and a group chat.",
+      sec_biz: "Business model",
+      h_biz: "Free to plan. Paid to be guided.",
+      sec_faq: "FAQ",
+      h_faq: "Good questions."
     },
     vi: {
       nav_product: "Sản phẩm",
@@ -429,7 +447,25 @@
       hero_1: "Người hướng dẫn",
       hero_2: "địa phương",
       hero_3: "của riêng bạn.",
-      hero_lede: "PTP lập kế hoạch chuyến đi, đặt vé máy bay, khách sạn và vé tham quan, rồi dẫn bạn khám phá thành phố như một người địa phương. Đi một mình — nhưng luôn có người hướng dẫn."
+      hero_lede: "PTP lập kế hoạch chuyến đi, đặt vé máy bay, khách sạn và vé tham quan, rồi dẫn bạn khám phá thành phố như một người địa phương. Đi một mình — nhưng luôn có người hướng dẫn.",
+      sec_product: "Sản phẩm",
+      h_product: "Mọi thứ một chuyến đi cần. Một ứng dụng.",
+      sec_guide: "Người hướng dẫn",
+      h_guide: "Không phải công cụ tìm kiếm. Một người hướng dẫn.",
+      sec_how: "Cách hoạt động",
+      h_how: "Nói ra. Đã có kế hoạch. Bạn đi.",
+      sec_demo: "Demo trực tiếp",
+      h_demo: "Xem hướng dẫn lập kế hoạch chuyến đi trong tám giây.",
+      sec_coverage: "Phủ sóng",
+      h_coverage: "142 thành phố. Một hướng dẫn.",
+      sec_app: "Ứng dụng",
+      h_app: "Bốn màn hình. Cả chuyến đi.",
+      sec_why: "Tại sao bây giờ",
+      h_why: "Du lịch vẫn là bốn mươi tab và một nhóm chat.",
+      sec_biz: "Mô hình kinh doanh",
+      h_biz: "Lập kế hoạch miễn phí. Trả phí để được hướng dẫn.",
+      sec_faq: "Câu hỏi thường gặp",
+      h_faq: "Những câu hỏi hay."
     }
   };
 
@@ -443,7 +479,12 @@
     var dict = LANG[lang] || LANG.en;
     $$("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
+      if (!dict[key]) return;
+      if (el.querySelector("em") || dict[key].indexOf("<em>") !== -1) {
+        el.innerHTML = dict[key];
+      } else {
+        el.textContent = dict[key];
+      }
     });
     var label = lang === "vi" ? "VI" : "EN";
     $$(".lang-btn__label").forEach(function (el) { el.textContent = label; });

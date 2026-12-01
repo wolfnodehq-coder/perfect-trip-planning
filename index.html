@@ -116,23 +116,19 @@
     </a>
 
     <nav class="nav__links" aria-label="Primary">
-      <a href="#features" data-nav data-i18n="nav_product">Product</a>
-      <a href="#guide" data-nav data-i18n="nav_guide">The guide</a>
-      <a href="#demo" data-nav data-i18n="nav_demo">Demo</a>
-      <a href="#app" data-nav data-i18n="nav_app">The app</a>
-      <a href="#pricing" data-nav data-i18n="nav_pricing">Pricing</a>
+      <a href="#features" data-nav>Product</a>
+      <a href="#guide" data-nav>The guide</a>
+      <a href="#demo" data-nav>Demo</a>
+      <a href="#app" data-nav>The app</a>
+      <a href="#pricing" data-nav>Pricing</a>
     </nav>
 
     <div class="nav__actions">
-      
-      <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">
-        <span class="lang-btn__label">EN</span>
-      </button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
         <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
         <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
-      <a class="btn btn--primary btn--sm nav__cta" href="#waitlist" data-i18n="nav_cta">Get the app</a>
+      <a class="btn btn--primary btn--sm nav__cta" href="#waitlist">Get the app</a>
       <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
@@ -148,21 +144,17 @@
       <span class="brand__mark" data-logo></span>
       <span class="brand__word">PTP<span class="brand__dot">.</span></span>
     </a>
-    
-    <button class="icon-btn lang-btn" id="langToggleMobile" type="button" aria-label="Switch language">
-      <span class="lang-btn__label">EN</span>
-    </button>
     <button class="icon-btn" id="menuClose" type="button" aria-label="Close menu">
       <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
   </div>
   <nav class="mobile-menu__nav container" aria-label="Mobile">
-    <a href="#features"><span>01</span data-i18n="nav_product">Product</a>
-    <a href="#guide"><span>02</span data-i18n="nav_guide">The guide</a>
+    <a href="#features"><span>01</span>Product</a>
+    <a href="#guide"><span>02</span>The guide</a>
     <a href="#how"><span>03</span>How it works</a>
     <a href="#demo"><span>04</span>Live demo</a>
-    <a href="#app"><span>05</span data-i18n="nav_app">The app</a>
-    <a href="#pricing"><span>06</span data-i18n="nav_pricing">Pricing</a>
+    <a href="#app"><span>05</span>The app</a>
+    <a href="#pricing"><span>06</span>Pricing</a>
   </nav>
   <div class="mobile-menu__foot container">
     <a class="btn btn--primary btn--lg" href="#waitlist">Get the app <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -200,13 +192,13 @@
         </a>
 
         <h1 class="display hero__title">
-          <span class="line"><span data-i18n="hero_1">Your own</span></span>
-          <span class="line"><span><em data-i18n="hero_2">local guide</em>,</span></span>
-          <span class="line"><span data-i18n="hero_3">everywhere.</span></span>
+          <span class="line"><span>Your own</span></span>
+          <span class="line"><span><em>local guide</em>,</span></span>
+          <span class="line"><span>everywhere.</span></span>
         </h1>
 
         <p class="lede reveal" style="--d:2">
-          <span data-i18n="hero_lede">PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide.</span>
+          PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide.
         </p>
 
         <div class="hero__cta reveal" style="--d:3">
@@ -367,8 +359,8 @@
   <section class="section features" id="features">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="eyebrow">The product</span>
-        <h2 class="h2">Everything a trip needs. <em>One app.</em></h2>
+        <span class="eyebrow" data-i18n="sec_product">The product</span>
+        <h2 class="h2"><span data-i18n="h_product">Everything a trip needs. <em>One app.</em></span></h2>
         <p class="sub">Planning, booking, maps, payments and live changes usually live in five different products. PTP is the one place they all happen — with the same guide across all of it.</p>
       </div>
 
@@ -496,8 +488,8 @@
   <section class="section guide" id="guide">
     <div class="container guide__grid">
       <div class="guide__copy reveal">
-        <span class="eyebrow">The guide</span>
-        <h2 class="h2">Not a search engine. <em>A guide.</em></h2>
+        <span class="eyebrow" data-i18n="sec_guide">The guide</span>
+        <h2 class="h2"><span data-i18n="h_guide">Not a search engine. <em>A guide.</em></span></h2>
         <p class="sub">Ask it anything, in your own words. It answers with a plan — then does the boring part: holding the table, moving the museum, finding the pharmacy that's still open at eleven.</p>
 
         <ul class="guide__list">
@@ -561,8 +553,8 @@
   <section class="section how" id="how">
     <div class="container">
       <div class="sec-head sec-head--center reveal">
-        <span class="eyebrow">How it works</span>
-        <h2 class="h2">Say it. It's planned. <em>You go.</em></h2>
+        <span class="eyebrow" data-i18n="sec_how">How it works</span>
+        <h2 class="h2"><span data-i18n="h_how">Say it. It's planned. <em>You go.</em></span></h2>
         <p class="sub">No forty-field form, no comparison tabs. One conversation that ends with a booked trip — and a guide waiting on the other side.</p>
       </div>
 
@@ -619,8 +611,8 @@
   <section class="section demo" id="demo">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="eyebrow">Live demo</span>
-        <h2 class="h2">Watch the guide plan a trip in <em>eight seconds</em>.</h2>
+        <span class="eyebrow" data-i18n="sec_demo">Live demo</span>
+        <h2 class="h2"><span data-i18n="h_demo">Watch the guide plan a trip in <em>eight seconds</em>.</span></h2>
         <p class="sub">The real planning flow, compressed. Pick a city and watch one sentence become a day-by-day plan with costs — then ask it to change something.</p>
       </div>
 
@@ -685,8 +677,8 @@
   <section class="section dests" id="destinations">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="eyebrow">Coverage</span>
-        <h2 class="h2">142 cities. <em>One guide.</em></h2>
+        <span class="eyebrow" data-i18n="sec_coverage">Coverage</span>
+        <h2 class="h2"><span data-i18n="h_coverage">142 cities. <em>One guide.</em></span></h2>
         <p class="sub">Every destination ships with local opening hours, real prices, transit and the picks you'd get from a friend who lives there. Six of them below.</p>
       </div>
 
@@ -837,8 +829,8 @@
   <section class="section app-surfaces" id="app">
     <div class="container">
       <div class="sec-head sec-head--center reveal">
-        <span class="eyebrow">The app</span>
-        <h2 class="h2">Four screens. <em>The whole trip.</em></h2>
+        <span class="eyebrow" data-i18n="sec_app">The app</span>
+        <h2 class="h2"><span data-i18n="h_app">Four screens. <em>The whole trip.</em></span></h2>
         <p class="sub">This is what ships: plan in the morning, book at lunch, navigate on foot, keep the receipts in one wallet. One product — not a bundle of integrations.</p>
       </div>
 
@@ -920,8 +912,8 @@
   <section class="section vision" id="vision">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="eyebrow">Why now</span>
-        <h2 class="h2">Travel is still <em>forty tabs</em> and a group chat.</h2>
+        <span class="eyebrow" data-i18n="sec_why">Why now</span>
+        <h2 class="h2"><span data-i18n="h_why">Travel is still <em>forty tabs</em> and a group chat.</span></h2>
         <p class="sub">The industry sold us search. Nobody sold us the trip. Three things changed enough to fix that properly.</p>
       </div>
 
@@ -954,8 +946,8 @@
   <section class="section pricing" id="pricing">
     <div class="container">
       <div class="sec-head sec-head--center reveal">
-        <span class="eyebrow">Business model</span>
-        <h2 class="h2">Free to plan. <em>Paid to be guided.</em></h2>
+        <span class="eyebrow" data-i18n="sec_biz">Business model</span>
+        <h2 class="h2"><span data-i18n="h_biz">Free to plan. <em>Paid to be guided.</em></span></h2>
         <p class="sub">Subscription for the guide, take rate on what it books. Two revenue lines, one habit — the more someone travels, the more both grow.</p>
       </div>
 
@@ -978,7 +970,7 @@
             <strong class="plan__amount" data-monthly="0" data-yearly="0">0</strong>
             <span class="plan__per" data-per>forever</span>
           </div>
-          <a class="btn btn--ghost btn--full" href="#waitlist" data-i18n="nav_cta">Get the app</a>
+          <a class="btn btn--ghost btn--full" href="#waitlist">Get the app</a>
           <ul class="plan__list">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 3 trips a month</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Day-by-day itineraries</li>
@@ -999,7 +991,7 @@
             <strong class="plan__amount" data-monthly="8" data-yearly="6">8</strong>
             <span class="plan__per" data-per>/month</span>
           </div>
-          <a class="btn btn--primary btn--full" href="#waitlist" data-i18n="nav_cta">Get the app</a>
+          <a class="btn btn--primary btn--full" href="#waitlist">Get the app</a>
           <p class="plan__note">7 days free · cancel in two clicks</p>
           <ul class="plan__list">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Everything in Explorer</li>
@@ -1021,7 +1013,7 @@
             <strong class="plan__amount" data-monthly="19" data-yearly="15">19</strong>
             <span class="plan__per" data-per>/month</span>
           </div>
-          <a class="btn btn--ghost btn--full" href="#waitlist" data-i18n="nav_cta">Get the app</a>
+          <a class="btn btn--ghost btn--full" href="#waitlist">Get the app</a>
           <p class="plan__note">Includes a human review</p>
           <ul class="plan__list">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Everything in Voyager</li>
@@ -1060,8 +1052,8 @@
   <section class="section faq" id="faq">
     <div class="container faq__grid">
       <div class="faq__head reveal">
-        <span class="eyebrow">FAQ</span>
-        <h2 class="h2">Good <em>questions</em>.</h2>
+        <span class="eyebrow" data-i18n="sec_faq">FAQ</span>
+        <h2 class="h2"><span data-i18n="h_faq">Good <em>questions</em>.</span></h2>
         <p class="sub">The short version of the pitch — product, model, traction and the round. Anything else, we answer ourselves.</p>
         <a class="link-arrow" href="mailto:investors@ptp.travel">Talk to the team <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -1181,12 +1173,12 @@
       <nav class="footer__cols" aria-label="Footer">
         <div>
           <h3>Product</h3>
-          <a href="#features" data-i18n="nav_product">Product</a>
-          <a href="#guide" data-i18n="nav_guide">The guide</a>
+          <a href="#features">Product</a>
+          <a href="#guide">The guide</a>
           <a href="#demo">Live demo</a>
-          <a href="#app" data-i18n="nav_app">The app</a>
+          <a href="#app">The app</a>
           <a href="#destinations">Coverage</a>
-          <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+          <a href="#pricing">Pricing</a>
         </div>
         <div>
           <h3>Company</h3>
@@ -1230,7 +1222,7 @@
 <!-- MOBILE CTA BAR -->
 <div class="mobile-cta" id="mobileCta">
   <div><strong>Get the app</strong><span>iOS &amp; Android · private beta</span></div>
-  <a class="btn btn--primary btn--sm" href="#waitlist" data-i18n="nav_cta">Get the app</a>
+  <a class="btn btn--primary btn--sm" href="#waitlist">Get the app</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
