@@ -520,6 +520,12 @@
       btn_see: "Xem nó lập kế hoạch",
       btn_early: "Truy cập sớm",
       btn_wait: "Tham gia danh sách chờ",
+      step_desc1: "“Năm ngày trong tháng Ba, nơi nào đó ấm áp, dưới 2.000 đô, và tôi thích đi bộ hơn tham gia tour.” Đó là tất cả những gì PTP cần để bắt đầu.",
+      step_desc2: "Lịch trình từng ngày với giá thật. Phê duyệt một lần và PTP đặt vé máy bay, phòng và vé.",
+      step_desc3: "Chỉ đường từng bước khi đi bộ, bản đồ hoạt động ngoại tuyến, và hướng dẫn tự điều chỉnh khi ngày thay đổi.",
+      dest_kyoto: "Cổng torii lúc bình minh, bữa trưa chợ Nishiki, một bữa kaiseki hoàn hảo.",
+      dest_lisbon: "Pastel de nata trước chín giờ, tàu điện 28 ngược chiều, hoàng hôn tại Miradouro da Graça.",
+      dest_reyk: "Cực quang vào đêm thứ hai, suối nước nóng không ai đăng Instagram, cá tuyết thay đổi cả tuần của bạn.",
     }
   };
 
