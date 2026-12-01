@@ -435,7 +435,12 @@
       sec_biz: "Business model",
       h_biz: "Free to plan. Paid to be guided.",
       sec_faq: "FAQ",
-      h_faq: "Good questions."
+      h_faq: "Good questions.",
+      cta_sub: "PTP is in private beta on iOS and Android. The app lands here first — leave an email and we'll send the links the day they go live.",
+      cta_fine: "No card. No spam. One email when the app is live.",
+      band_eyebrow: "Travel solo · Arrive guided",
+      band_sub: "No group tour. No crowded bus. Just you, the place, and a local intelligence that knows where to go.",
+      footer_tagline: "The local guide,<br>in your pocket."
     },
     vi: {
       nav_product: "Sản phẩm",
@@ -465,7 +470,12 @@
       sec_biz: "Mô hình kinh doanh",
       h_biz: "Lập kế hoạch miễn phí. Trả phí để được hướng dẫn.",
       sec_faq: "Câu hỏi thường gặp",
-      h_faq: "Những câu hỏi hay."
+      h_faq: "Những câu hỏi hay.",
+      cta_sub: "PTP đang trong giai đoạn thử nghiệm kín trên iOS và Android. Ứng dụng sẽ có mặt tại đây trước — để lại email và chúng tôi sẽ gửi liên kết ngay khi ra mắt.",
+      cta_fine: "Không cần thẻ. Không spam. Một email khi ứng dụng sẵn sàng.",
+      band_eyebrow: "Đi một mình · Đến với người hướng dẫn",
+      band_sub: "Không tour nhóm. Không xe buýt đông đúc. Chỉ có bạn, địa điểm, và trí tuệ địa phương biết nên đi đâu.",
+      footer_tagline: "Người hướng dẫn địa phương,<br>trong túi của bạn."
     }
   };
 
