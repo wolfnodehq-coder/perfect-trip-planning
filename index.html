@@ -6,7 +6,7 @@
 <title>PTP — The travel super-app</title>
 <meta name="description" content="PTP plans, books and guides the whole trip in one app — flights, hotels, activities, maps and payments, with an AI guide that knows the city like someone who lives there.">
 <meta name="theme-color" content="#05060F">
-<meta name="ptp-build" content="v2.0">
+<meta name="ptp-build" content="v2.1">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://www.perfecttripplanning.com/">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
 <script>document.documentElement.classList.add('js');</script>
 <script>
   try {
@@ -713,27 +713,7 @@
       <div class="dest-grid" id="destGrid">
         <article class="dest spot reveal" data-cat="culture">
           <div class="dest__art">
-            <svg class="dest__scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="gKyo" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#2a1648"/><stop offset=".5" stop-color="#7c3663"/><stop offset="1" stop-color="#f2996b"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="url(#gKyo)"/>
-              <circle cx="298" cy="92" r="33" fill="#ffdcb2" opacity=".95"/>
-              <path d="M0 160 86 116l58 34 72-32 66 42 76-24 42 18v96H0Z" fill="#2b1544" opacity=".7"/>
-              <path d="M0 190 96 160l74 28 84-24 74 22 72-12v76H0Z" fill="#170a27"/>
-              <g fill="#0f0619">
-                <rect x="52" y="140" width="9" height="76" rx="2"/>
-                <rect x="120" y="140" width="9" height="76" rx="2"/>
-                <path d="M36 132h110l-7 12H43Z"/>
-                <rect x="46" y="151" width="90" height="8"/>
-                <rect x="78" y="132" width="16" height="14"/>
-              </g>
-              <g stroke="#ffdcb2" stroke-width="2" stroke-linecap="round" opacity=".65" fill="none">
-                <path d="M206 66c7-6 14-6 21 0"/><path d="M236 80c6-5 12-5 18 0"/>
-              </g>
-            </svg>
+            <img class="dest__scene" src="assets/img/dest/kyoto.jpg?v=4" alt="Vermilion torii gates at Fushimi Inari, Kyoto" width="900" height="600" loading="lazy" decoding="async">
             <span class="dest__badge">Culture</span>
             <button class="dest__fav" type="button" aria-label="Save Kyoto" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -749,35 +729,7 @@
 
         <article class="dest spot reveal" data-cat="city coast" style="--d:1">
           <div class="dest__art">
-            <svg class="dest__scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="gLis" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#181038"/><stop offset=".5" stop-color="#5b2f63"/><stop offset="1" stop-color="#f4a877"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="url(#gLis)"/>
-              <circle cx="316" cy="104" r="26" fill="#ffe0b8" opacity=".95"/>
-              <path d="M0 176h400v74H0Z" fill="#3d1f45" opacity=".55"/>
-              <g fill="#1a0d28">
-                <path d="M22 176v-44h44v44Z"/><path d="m22 132 22-18 22 18Z"/>
-                <path d="M78 176v-58h38v58Z"/><path d="m78 118 19-16 19 16Z"/>
-                <path d="M132 176v-34h30v34Z"/><path d="m132 142 15-13 15 13Z"/>
-                <path d="M276 176v-50h40v50Z"/><path d="m276 126 20-17 20 17Z"/>
-                <path d="M330 176v-38h34v38Z"/><path d="m330 138 17-14 17 14Z"/>
-                <path d="M176 176v-70h44v70Z"/><path d="M198 106a16 16 0 0 1 16 16h-32a16 16 0 0 1 16-16Z"/>
-              </g>
-              <g fill="#ffbf7d" opacity=".85">
-                <rect x="88" y="132" width="7" height="8" rx="1"/><rect x="102" y="132" width="7" height="8" rx="1"/>
-                <rect x="88" y="150" width="7" height="8" rx="1"/><rect x="102" y="150" width="7" height="8" rx="1"/>
-                <rect x="186" y="120" width="7" height="9" rx="1"/><rect x="200" y="120" width="7" height="9" rx="1"/>
-                <rect x="288" y="136" width="8" height="9" rx="1"/><rect x="304" y="136" width="8" height="9" rx="1"/>
-                <rect x="338" y="146" width="7" height="8" rx="1"/>
-              </g>
-              <rect x="228" y="148" width="38" height="30" rx="4" fill="#12071c"/>
-              <rect x="233" y="154" width="9" height="9" rx="1" fill="#ffd08f"/><rect x="247" y="154" width="9" height="9" rx="1" fill="#ffd08f"/>
-              <path d="M236 178v-32M258 178v-32" stroke="#7a4a55" stroke-width="1.6"/>
-              <path d="M0 208h400v42H0Z" fill="#13091f" opacity=".9"/>
-            </svg>
+            <img class="dest__scene" src="assets/img/dest/lisbon.jpg?v=4" alt="Lisbon rooftops and the Tagus river from a hillside viewpoint" width="900" height="466" loading="lazy" decoding="async">
             <span class="dest__badge">City · Coast</span>
             <button class="dest__fav" type="button" aria-label="Save Lisbon" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -793,30 +745,7 @@
 
         <article class="dest spot reveal" data-cat="nature" style="--d:2">
           <div class="dest__art">
-            <svg class="dest__scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="gRey" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#050a24"/><stop offset=".55" stop-color="#123c55"/><stop offset="1" stop-color="#2f7f79"/>
-                </linearGradient>
-                <linearGradient id="gAur" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#4be3a6" stop-opacity="0"/><stop offset=".45" stop-color="#6ef0b8" stop-opacity=".8"/><stop offset="1" stop-color="#8be9ff" stop-opacity="0"/>
-                </linearGradient>
-                <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
-              </defs>
-              <rect width="400" height="250" fill="url(#gRey)"/>
-              <g fill="#fff" opacity=".8">
-                <circle cx="60" cy="42" r="1.4"/><circle cx="120" cy="26" r="1"/><circle cx="210" cy="52" r="1.2"/>
-                <circle cx="286" cy="30" r="1"/><circle cx="340" cy="64" r="1.3"/><circle cx="370" cy="24" r="1"/>
-              </g>
-              <g filter="url(#soft)" opacity=".85">
-                <path d="M-30 96c80-44 130 10 200-22s120-8 260 22" stroke="url(#gAur)" stroke-width="16" fill="none"/>
-                <path d="M-20 126c90-34 140 8 210-18s130 0 240 26" stroke="url(#gAur)" stroke-width="9" fill="none" opacity=".7"/>
-              </g>
-              <path d="M0 196 74 138l52 30 60-44 58 48 58-30 98 40v68H0Z" fill="#0a1c2c"/>
-              <path d="M126 168l-24 12 24-42 8 16 10-16 22 44-20-12-10 6Z" fill="#dff3f7" opacity=".85"/>
-              <path d="M0 226h400v24H0Z" fill="#07141f"/>
-              <path d="M40 250c40-16 90-16 130 0Z" fill="#123c44" opacity=".8"/>
-            </svg>
+            <img class="dest__scene" src="assets/img/dest/reykjavik.jpg?v=4" alt="Hallgrímskirkja and downtown Reykjavík lit up at night" width="900" height="600" loading="lazy" decoding="async">
             <span class="dest__badge">Nature</span>
             <button class="dest__fav" type="button" aria-label="Save Reykjavík" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -832,30 +761,7 @@
 
         <article class="dest spot reveal" data-cat="culture">
           <div class="dest__art">
-            <svg class="dest__scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="gMar" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#3b1030"/><stop offset=".5" stop-color="#a63e52"/><stop offset="1" stop-color="#f3ab68"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="url(#gMar)"/>
-              <circle cx="304" cy="86" r="30" fill="#ffe0a6" opacity=".95"/>
-              <path d="M0 168c70-22 120 8 196-6s130-6 204 14v74H0Z" fill="#c96a4e" opacity=".55"/>
-              <path d="M0 196c80-20 130 10 210-4s130-2 190 14v44H0Z" fill="#4a1830"/>
-              <g fill="#1c0a1d">
-                <path d="M96 250V138a54 54 0 1 1 108 0v112Z"/>
-                <path d="M262 250v-64a34 34 0 1 1 68 0v64Z"/>
-              </g>
-              <path d="M118 250v-104a32 32 0 1 1 64 0v104Z" fill="#2c0f24"/>
-              <path d="M278 250v-48a18 18 0 1 1 36 0v48Z" fill="#3a1428"/>
-              <g fill="#ffcf8f" opacity=".55">
-                <rect x="136" y="168" width="8" height="12" rx="3"/><rect x="156" y="168" width="8" height="12" rx="3"/>
-                <rect x="286" y="212" width="6" height="10" rx="3"/><rect x="300" y="212" width="6" height="10" rx="3"/>
-              </g>
-              <g stroke="#1c0a1d" stroke-width="4" fill="none" stroke-linecap="round">
-                <path d="M44 250c0-28 2-46 8-62"/><path d="M52 190c-14-8-20-2-24 6M52 190c14-10 20-4 24 4M52 188c-4-14 4-20 12-22M52 188c8-10 16-10 22-4"/>
-              </g>
-            </svg>
+            <img class="dest__scene" src="assets/img/dest/marrakech.jpg?v=4" alt="Djemaa el-Fna square in Marrakech at dusk" width="900" height="600" loading="lazy" decoding="async">
             <span class="dest__badge">Culture</span>
             <button class="dest__fav" type="button" aria-label="Save Marrakech" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -871,28 +777,7 @@
 
         <article class="dest spot reveal" data-cat="coast" style="--d:1">
           <div class="dest__art">
-            <svg class="dest__scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="gAma" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#0e2544"/><stop offset=".45" stop-color="#4a6f92"/><stop offset="1" stop-color="#ffb07a"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="url(#gAma)"/>
-              <circle cx="270" cy="102" r="24" fill="#ffdcae" opacity=".95"/>
-              <path d="M0 150h400v100H0Z" fill="#1d4a68"/>
-              <path d="M0 172c40-8 70 6 110 0s70-8 110 0 80 2 180-6v84H0Z" fill="#163a54" opacity=".85"/>
-              <path d="M0 250V96l38 24 26-30 34 44 26-24 40 46 18-20v114Z" fill="#0d1c2c"/>
-              <path d="M400 250v-86l-30 18-26-28-32 40-24-20-34 38v38Z" fill="#101f30"/>
-              <g fill="#0a1420">
-                <path d="M96 118h34l-17-22Z"/><rect x="108" y="118" width="10" height="16"/>
-                <path d="M300 128h26l-13-18Z"/><rect x="310" y="128" width="8" height="14"/>
-              </g>
-              <path d="M210 196l30-12-6 14 20 4-40 10Z" fill="#f6e3c6" opacity=".9"/>
-              <path d="M214 206h30" stroke="#f6e3c6" stroke-width="2"/>
-              <g fill="#ffd9a8" opacity=".8">
-                <circle cx="150" cy="216" r="2"/><circle cx="176" cy="226" r="1.6"/><circle cx="246" cy="222" r="1.8"/>
-              </g>
-            </svg>
+            <img class="dest__scene" src="assets/img/dest/amalfi.jpg?v=4" alt="Cliffside villages on the Amalfi Coast above the sea" width="900" height="598" loading="lazy" decoding="async">
             <span class="dest__badge">Coast</span>
             <button class="dest__fav" type="button" aria-label="Save Amalfi" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -908,26 +793,7 @@
 
         <article class="dest spot reveal" data-cat="nature" style="--d:2">
           <div class="dest__art">
-            <svg class="dest__scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="gBan" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#081a2e"/><stop offset=".5" stop-color="#1d4a67"/><stop offset="1" stop-color="#7fb0c6"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="url(#gBan)"/>
-              <circle cx="322" cy="60" r="18" fill="#e9f4f8" opacity=".8"/>
-              <path d="M0 178 72 92l46 54 40-62 58 76 44-44 52 62 38-30 50 50v52H0Z" fill="#0d2334"/>
-              <g fill="#dcecf2" opacity=".9">
-                <path d="M72 92l12 22-12-6-9 10Z"/><path d="M158 84l14 28-14-8-10 12Z"/><path d="M360 108l12 24-12-6-9 10Z"/>
-              </g>
-              <path d="M0 210h400v40H0Z" fill="#14405a"/>
-              <path d="M0 216h400v6H0Z" fill="#9fc7d6" opacity=".25"/>
-              <g fill="#071624">
-                <path d="M26 210l16-46 16 46Z"/><path d="M58 210l12-34 12 34Z"/>
-                <path d="M330 210l14-40 14 40Z"/><path d="M356 210l10-28 10 28Z"/>
-              </g>
-              <path d="M0 232c60-8 120 6 200 0s140-4 200 2v16H0Z" fill="#0b2334" opacity=".8"/>
-            </svg>
+            <img class="dest__scene" src="assets/img/dest/banff.jpg?v=4" alt="Moraine Lake and the Valley of the Ten Peaks at sunrise, Banff" width="900" height="582" loading="lazy" decoding="async">
             <span class="dest__badge">Nature</span>
             <button class="dest__fav" type="button" aria-label="Save Banff" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
@@ -1241,6 +1107,19 @@
     </div>
   </section>
 
+  <!-- PHOTO BAND -->
+  <section class="band" aria-label="Travel solo, arrive guided">
+    <div class="band__media" aria-hidden="true">
+      <img class="band__img" src="assets/img/dest/wanderer.jpg?v=4" alt="" width="2000" height="1470" loading="lazy" decoding="async">
+    </div>
+    <div class="container band__inner reveal">
+      <p class="band__eyebrow">Travel solo · Arrive guided</p>
+      <h2 class="band__title">Go alone.<br>Arrive with a guide.</h2>
+      <p class="band__sub">No group tour. No crowded bus. Just you, the place, and a local intelligence that knows where to go next — and why.</p>
+      <a class="band__link" href="#guide">See how the guide works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="section cta" id="waitlist">
     <div class="container">
@@ -1345,9 +1224,15 @@
       </nav>
     </div>
 
+    <p class="footer__credits">
+      Destination photography via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>:
+      Basile Morin (CC BY-SA 4.0), Deensel (CC BY 2.0), O. Pálsson (CC BY 3.0), Boris Macek (CC BY-SA 3.0),
+      Bruno Rijsman (CC BY-SA 2.0), David Zhang (CC BY-SA 2.0), Emily Mesner / NPS (public domain).
+    </p>
+
     <div class="footer__bottom">
       <p>© <span id="year">2026</span> PTP — Perfect Trip Planning. All rights reserved.</p>
-      <p class="footer__tag">The tour guide, rebuilt as software. <span class="footer__build" id="buildTag">v2.0</span></p>
+      <p class="footer__tag">The tour guide, rebuilt as software. <span class="footer__build" id="buildTag">v2.1</span></p>
     </div>
   </div>
 </footer>
@@ -1363,6 +1248,6 @@
   <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
 </button>
 
-<script src="assets/js/app.js?v=3" defer></script>
+<script src="assets/js/app.js?v=4" defer></script>
 </body>
 </html>

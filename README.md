@@ -56,14 +56,14 @@ The custom domain is set in **Settings → Pages → Custom domain** and mirrore
 
 ### Cache busting
 
-GitHub Pages serves HTML with `Cache-Control: max-age=600`, so an open tab can keep showing the previous build for up to ten minutes after a deploy. The stylesheet and script are referenced with a version query (`?v=3`). **Bump it whenever you edit `styles.css` or `app.js`** so returning visitors fetch the new files immediately:
+GitHub Pages serves HTML with `Cache-Control: max-age=600`, so an open tab can keep showing the previous build for up to ten minutes after a deploy. The stylesheet and script are referenced with a version query (`?v=4`). **Bump it whenever you edit `styles.css` or `app.js`** so returning visitors fetch the new files immediately:
 
 ```html
-<link rel="stylesheet" href="assets/css/styles.css?v=3">
-<script src="assets/js/app.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<script src="assets/js/app.js?v=4" defer></script>
 ```
 
-The footer shows the current build marker (`v2.0`, `<meta name="ptp-build">`), which is the quickest way to confirm you're looking at a fresh deploy.
+The footer shows the current build marker (`v2.1`, `<meta name="ptp-build">`), which is the quickest way to confirm you're looking at a fresh deploy.
 
 ## Project structure
 
@@ -74,7 +74,9 @@ The footer shows the current build marker (`v2.0`, `<meta name="ptp-build">`), w
 ├── assets/
 │   ├── css/styles.css         # design tokens + all sections
 │   ├── js/app.js              # UI interactions + demo engine
-│   └── img/favicon.svg, og.png
+│   └── img/
+│       ├── favicon.svg, og.png
+│       └── dest/              # destination + photo-band JPEGs
 ├── scripts/dev-server.mjs     # zero-dependency preview server
 ├── .github/workflows/deploy.yml
 ├── robots.txt · sitemap.xml
@@ -88,7 +90,7 @@ The footer shows the current build marker (`v2.0`, `<meta name="ptp-build">`), w
 | Colours, radii, fonts, spacing | `assets/css/styles.css` → `:root` and `[data-theme="light"]` |
 | Headlines and copy | `index.html` (sections are commented) |
 | Demo itineraries | `assets/js/app.js` → `TRIPS` |
-| Destinations (art + data) | `index.html` → `#destinations`; each card has its own inline SVG |
+| Destinations (photos + data) | `index.html` → `#destinations`; swap files in `assets/img/dest/` |
 | The guide + app screens | `index.html` → `#guide`, `#app` |
 | Coverage, traction, vision | `index.html` → `.coverage`, `.stats`, `#vision` |
 | Prices | `index.html` → `#pricing` (`data-monthly` / `data-yearly`) |
@@ -105,6 +107,22 @@ Investor claims to verify/update before sharing: the raise ("seed round"), cover
 ## Browser support
 
 Evergreen Chrome, Edge, Safari and Firefox. Uses `color-mix`-free tokens, `backdrop-filter`, CSS grid, `IntersectionObserver`, `IntersectionObserver`-driven reveals and canvas — all with graceful fallbacks. With JavaScript disabled the page still renders in full (only the preloader is suppressed); the demo simply shows its default Kyoto day.
+
+## Photography
+
+The destination cards and the full-bleed photo band use real, freely licensed photography from Wikimedia Commons. Files are resized and recompressed (destination cards 900px wide, band 2000px wide) and live in `assets/img/dest/`. Each photo remains under its original license; the rest of the site is private.
+
+| File | Subject | Author | License | Source |
+| --- | --- | --- | --- | --- |
+| `kyoto.jpg` | Torii path, Fushimi Inari, Kyoto | Basile Morin | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg>) |
+| `lisbon.jpg` | Lisbon rooftops and the Tagus | Deensel | CC BY 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg>) |
+| `reykjavik.jpg` | Downtown Reykjavík and Hallgrímskirkja at night | O. Pálsson | CC BY 3.0 | [Commons](<https://commons.wikimedia.org/wiki/File:August_Night_In_Reykjavik_Iceland_(59547682).jpeg>) |
+| `marrakech.jpg` | Djemaa el-Fna, Marrakech, at dusk | Boris Macek | CC BY-SA 3.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Djemaa_el_Fna.jpg>) |
+| `amalfi.jpg` | Amalfi Coast above the sea | Bruno Rijsman | CC BY-SA 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Amalfi_Coast_(Italy,_October_2020)_-_75_(50558355441).jpg>) |
+| `banff.jpg` | Moraine Lake and the Valley of the Ten Peaks | David Zhang | CC BY-SA 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Moraine_Lake_Sunrise2.jpg>) |
+| `wanderer.jpg` | Solo hiker overlooking a valley (photo band) | Emily Mesner / NPS | Public domain | [Commons](<https://commons.wikimedia.org/wiki/File:Taking_in_the_View_(e26bb435-bd6e-4fe3-92de-a6f7e8c155d8).JPG>) |
+
+Attribution is also shown in the site footer. If you swap any image, update both the footer credit line and this table.
 
 ## License
 
