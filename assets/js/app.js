@@ -535,11 +535,17 @@
     applyLang(currentLang === "en" ? "vi" : "en");
   }
 
-  var langBtn = $("#langToggle");
-  var langBtnMobile = $("#langToggleMobile");
-  if (langBtn) langBtn.addEventListener("click", toggleLang);
-  if (langBtnMobile) langBtnMobile.addEventListener("click", toggleLang);
-
+  function bindLang() {
+    var btns = document.querySelectorAll("#langToggle, #langToggleMobile");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleLang();
+      });
+    }
+  }
+  bindLang();
   applyLang(currentLang);
 
   /* ---------- year ---------- */
