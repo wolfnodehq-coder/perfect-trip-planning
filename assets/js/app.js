@@ -682,10 +682,6 @@
     var label = lang === "vi" ? "VI" : "EN";
     $$(".lang-btn__label").forEach(function (el) { el.textContent = label; });
     try { localStorage.setItem("ptp-lang", lang); } catch (e) {}
-    // Refresh demo if it's visible
-    if (typeof runDemo === "function" && typeof activeCity !== "undefined") {
-      setTimeout(function () { runDemo(activeCity || "kyoto"); }, 50);
-    }
   }
 
   function toggleLang() {
@@ -835,51 +831,6 @@
   var activeDay = 0;
   var runId = 0;
 
-
-  var DEMO_VI = {
-    "Reading your brief…": "Đang đọc yêu cầu của bạn…",
-    "Land & east Kyoto": "Hạ cánh & đông Kyoto",
-    "~$0 booked": "~$0 đã đặt",
-    "Check in, drop bags": "Nhận phòng, gửi đồ",
-    "Machiya townhouse · Gion": "Nhà phố Machiya · Gion",
-    "Nishiki Market lunch": "Bữa trưa chợ Nishiki",
-    "Six stalls, one very good tamagoyaki": "Sáu quầy, một phần tamagoyaki rất ngon",
-    "Kennin-ji temple": "Đền Kennin-ji",
-    "Quiet garden · 40 min": "Vườn yên tĩnh · 40 phút",
-    "Pontochō alley dinner": "Bữa tối ngõ Pontochō",
-    "Counter seats · walk-in": "Chỗ ngồi quầy · không cần đặt",
-    "Arashiyama at sunrise": "Arashiyama lúc bình minh",
-    "~$18 booked": "~$18 đã đặt",
-    "Train to Arashiyama": "Tàu đến Arashiyama",
-    "22 min · no transfers": "22 phút · không chuyển tàu",
-    "Bamboo grove, first light": "Rừng tre, ánh sáng đầu tiên",
-    "Before the tour groups · 45 min": "Trước các nhóm tour · 45 phút",
-    "Free": "Miễn phí",
-    "Tenryū-ji garden": "Vườn Tenryū-ji",
-    "Tea house opens at 9": "Nhà trà mở lúc 9",
-    "Riverside soba": "Soba bên sông",
-    "Hand-cut · 20 min queue max": "Cắt tay · hàng chờ tối đa 20 phút",
-    "Fushimi & the tea road": "Fushimi & con đường trà",
-    "~$24 booked": "~$24 đã đặt",
-    "Fushimi Inari": "Fushimi Inari",
-    "Full loop before 9am": "Vòng đầy đủ trước 9 giờ sáng",
-    "Fushimi sake district": "Khu rượu sake Fushimi",
-    "Three tastings included": "Bao gồm ba lần nếm",
-    "Uji tea room": "Phòng trà Uji",
-    "45 min by train · reserved": "45 phút bằng tàu · đã đặt",
-    "Gion at dusk": "Gion lúc hoàng hôn",
-    "No rush, no bookings": "Không vội, không cần đặt",
-    "You": "Bạn",
-    "Done. I front-loaded the famous spots before 9am, kept afternoons loose, and put the kaiseki on night two. Estimated total: $1,840 — $240 under budget.": "Xong. Tôi ưu tiên các điểm nổi tiếng trước 9 giờ sáng, để buổi chiều thoải mái, và đặt kaiseki vào đêm thứ hai. Tổng ước tính: $1,840 — dưới ngân sách $240."
-  };
-
-  function tDemo(str) {
-    if (typeof currentLang !== "undefined" && currentLang === "vi" && DEMO_VI[str]) {
-      return DEMO_VI[str];
-    }
-    return str;
-  }
-
   function addMsg(role) {
     if (!chatScroll) return null;
     var wrap = document.createElement('div');
@@ -922,6 +873,60 @@
     });
   }
 
+
+  var DEMO_VI = {
+    "Reading your brief…": "Đang đọc yêu cầu của bạn…",
+    "You": "Bạn",
+    "Land & east Kyoto": "Hạ cánh & đông Kyoto",
+    "~$0 booked": "~$0 đã đặt",
+    "Check in, drop bags": "Nhận phòng, gửi đồ",
+    "Machiya townhouse · Gion": "Nhà phố Machiya · Gion",
+    "Nishiki Market lunch": "Bữa trưa chợ Nishiki",
+    "Six stalls, one very good tamagoyaki": "Sáu quầy, một phần tamagoyaki rất ngon",
+    "Kennin-ji temple": "Đền Kennin-ji",
+    "Quiet garden · 40 min": "Vườn yên tĩnh · 40 phút",
+    "Pontochō alley dinner": "Bữa tối ngõ Pontochō",
+    "Counter seats · walk-in": "Chỗ ngồi quầy · không cần đặt",
+    "Arashiyama at sunrise": "Arashiyama lúc bình minh",
+    "~$18 booked": "~$18 đã đặt",
+    "Train to Arashiyama": "Tàu đến Arashiyama",
+    "22 min · no transfers": "22 phút · không chuyển tàu",
+    "Bamboo grove, first light": "Rừng tre, ánh sáng đầu tiên",
+    "Before the tour groups · 45 min": "Trước các nhóm tour · 45 phút",
+    "Free": "Miễn phí",
+    "Tenryū-ji garden": "Vườn Tenryū-ji",
+    "Tea house opens at 9": "Nhà trà mở lúc 9",
+    "Riverside soba": "Soba bên sông",
+    "Hand-cut · 20 min queue max": "Cắt tay · hàng chờ tối đa 20 phút",
+    "Fushimi & the tea road": "Fushimi & con đường trà",
+    "~$24 booked": "~$24 đã đặt",
+    "Fushimi Inari": "Fushimi Inari",
+    "Full loop before 9am": "Vòng đầy đủ trước 9 giờ sáng",
+    "Fushimi sake district": "Khu rượu sake Fushimi",
+    "Three tastings included": "Bao gồm ba lần nếm",
+    "Uji tea room": "Phòng trà Uji",
+    "45 min by train · reserved": "45 phút bằng tàu · đã đặt",
+    "Gion at dusk": "Gion lúc hoàng hôn",
+    "No rush, no bookings": "Không vội, không cần đặt",
+    "Left Bank, slowly": "Bờ trái, chậm rãi",
+    "~$16 booked": "~$16 đã đặt",
+    "Drop bags, 6th arrondissement": "Gửi đồ, quận 6",
+    "Marché d’Aligre": "Chợ Marché d’Aligre",
+    "Cheese, oysters, a very good baguette": "Phô mai, hàu, bánh mì baguette rất ngon",
+    "Alfama at golden hour": "Alfama vào giờ vàng",
+    "Pastel de nata, early": "Pastel de nata, sớm",
+    "Tram 28, backwards": "Tàu điện 28, ngược chiều",
+    "Sunset at Miradouro da Graça": "Hoàng hôn tại Miradouro da Graça",
+    "Kyoto · 6 days · $1,840": "Kyoto · 6 ngày · $1,840",
+    "Paris · 6 days · $1,920": "Paris · 6 ngày · $1,920",
+    "Lisbon · 4 days · $1,260": "Lisbon · 4 ngày · $1,260"
+  };
+
+  function tDemo(str) {
+    if (typeof currentLang !== "undefined" && currentLang === "vi" && DEMO_VI[str]) return DEMO_VI[str];
+    return str;
+  }
+
   function renderDay(cityKey, dayIndex) {
     var trip = TRIPS[cityKey];
     if (!trip || !dayList) return;
@@ -961,7 +966,7 @@
     cityButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-city') === cityKey));
     });
-    if (planMeta) planMeta.textContent = trip.meta;
+    if (planMeta) planMeta.textContent = tDemo(trip.meta);
     setDayTabs(0);
     if (dayList) dayList.innerHTML = '<div class="daylist__empty">' + tDemo('Reading your brief…') + '</div>';
     chatScroll.innerHTML = '';
