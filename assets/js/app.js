@@ -475,7 +475,25 @@
       cta_fine: "Không cần thẻ. Không spam. Một email khi ứng dụng sẵn sàng.",
       band_eyebrow: "Đi một mình · Đến với người hướng dẫn",
       band_sub: "Không tour nhóm. Không xe buýt đông đúc. Chỉ có bạn, địa điểm, và trí tuệ địa phương biết nên đi đâu.",
-      footer_tagline: "Người hướng dẫn địa phương,<br>trong túi của bạn."
+      footer_tagline: "Người hướng dẫn địa phương,<br>trong túi của bạn.",
+      feat_1: "AI lập kế hoạch cả ngày, không phải danh sách liên kết",
+      feat_2: "Tự điều chỉnh lại khi bạn đang đứng dưới mưa",
+      feat_3: "Vé máy bay, khách sạn và vé tham quan trong một lần thanh toán",
+      feat_4: "Người hướng dẫn thực sự sống ở đó",
+      feat_5: "Một ví cho cả chuyến đi",
+      feat_6: "Hoạt động ở độ cao 30.000 ft — và khi pin còn 3%",
+      feat_7: "Hiểu thành phố từng giờ",
+      feat_8: "Hành động, không chỉ trả lời",
+      feat_9: "Nhớ cách bạn du lịch",
+      feat_10: "Nói nơi và thời gian",
+      feat_11: "Nó lập kế hoạch và đặt chỗ",
+      feat_12: "Nó dẫn bạn đến đó",
+      faq_q1: "PTP chính xác là gì?",
+      faq_q2: "Hướng dẫn AI khác chatbot như thế nào?",
+      faq_q3: "Phần nào đang hoạt động hôm nay?",
+      faq_q4: "PTP kiếm tiền như thế nào?",
+      faq_q5: "Tại sao thay thế hướng dẫn viên thay vì chỉ liệt kê địa điểm?",
+      faq_q6: "Các bạn có đang gọi vốn không?",
     }
   };
 
