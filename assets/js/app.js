@@ -562,6 +562,16 @@
       biz_1: "Đăng ký",
       biz_2: "Đặt chỗ",
       biz_3: "Giữ chân",
+      app_plan: "Kế hoạch",
+      app_book: "Đặt chỗ",
+      app_nav: "Điều hướng",
+      app_pay: "Thanh toán",
+      guide_1: "Hiểu thành phố từng giờ",
+      guide_2: "Hành động, không chỉ trả lời",
+      guide_3: "Nhớ cách bạn du lịch",
+      stat_cities: "thành phố",
+      stat_countries: "quốc gia",
+      stat_langs: "ngôn ngữ",
     }
   };
 
