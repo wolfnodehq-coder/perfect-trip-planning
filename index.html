@@ -1,1 +1,282 @@
-$(cat /tmp/index.html | head -c 1000)
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PTP — The travel super-app</title>
+<meta name="description" content="PTP plans, books and guides the whole trip in one app — flights, hotels, activities, maps and payments, with an AI guide that knows the city like someone who lives there.">
+<meta name="theme-color" content="#05060F">
+<meta name="ptp-build" content="v2.2">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://www.perfecttripplanning.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTP">
+<meta property="og:title" content="PTP — The travel super-app">
+<meta property="og:description" content="One app for the whole trip: planned, booked and guided by an AI that knows the city like a local.">
+<meta property="og:url" content="https://www.perfecttripplanning.com/">
+<meta property="og:image" content="https://www.perfecttripplanning.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PTP — the travel super-app. Your own local guide, everywhere.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PTP — The travel super-app">
+<meta name="twitter:description" content="One app for the whole trip: planned, booked and guided by an AI that knows the city like a local.">
+<meta name="twitter:image" content="https://www.perfecttripplanning.com/assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<link rel="preload" as="image" href="assets/img/dest/amalfi.jpg?v=5" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
+<script>
+  try {
+    var t = localStorage.getItem('ptp-theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#F7F5F0' : '#05060F');
+    }
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PTP",
+  "alternateName": "Perfect Trip Planning",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Web, iOS, Android",
+  "description": "A travel super-app that plans, books and guides a whole trip in one place, with an AI guide that knows the city like a local.",
+  "url": "https://www.perfecttripplanning.com/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__mark" data-logo></span>
+    <div class="loader__bar"><i></i></div>
+    <p class="loader__text">Plotting your next trip…</p>
+  </div>
+</div>
+
+<!-- ICON SPRITE -->
+<svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset=".5" stop-color="#5B7CFF"/>
+      <stop offset="1" stop-color="#3BE0FF"/>
+    </linearGradient>
+    <linearGradient id="logoGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC46B"/>
+      <stop offset="1" stop-color="#FF6E9C"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.4v13.2L19 12 8.5 5.4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5 12.9 9l5.6 1.9-5.6 1.9L11 18.4l-1.9-5.6L3.5 10.9 9.1 9 11 3.5Z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13.5" rx="3.2"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2.2"/><circle cx="18.5" cy="5.5" r="2.2"/><path d="M7.7 18.5h4.8a4 4 0 0 0 4-4v-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16.2 5.3a3 3 0 0 1 0 5.9M17.5 14.5a6 6 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.6c0 4.4-3 8-7 9.4-4-1.4-7-5-7-9.4V6l7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.4l2.7 5.5 6 .9-4.4 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.3 9.8l6-.9L12 3.4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.6 8.6 0 1 1 9.4 4 7 7 0 0 0 20 14.6Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13h5.2L9 22l9-11.5h-5.2L13 2Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4S3.6 15 3.6 9.4a4.8 4.8 0 0 1 8.4-2.9 4.8 4.8 0 0 1 8.4 2.9C20.4 15 12 20.4 12 20.4Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.4 13.9 3.2 11.4l.9-1.9 7 .7 4.5-4.7a1.6 1.6 0 0 1 2.3 2.3l-4.7 4.5.7 7-1.9.9-2.5-7.2Z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.2 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.5-1-2.5-3.4Z"/><path d="M14 5.7c.6-.8 1-1.9.9-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.5 2.9-1.3Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20.5 4l-7.2 16.4-2.6-6.6L4 12Z"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav__inner container">
+    <a class="brand" href="#top" aria-label="PTP — home">
+      <span class="brand__mark" data-logo></span>
+      <span class="brand__word">PTP<span class="brand__dot">.</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#features" data-nav>Product</a>
+      <a href="#guide" data-nav>The guide</a>
+      <a href="#demo" data-nav>Demo</a>
+      <a href="#app" data-nav>The app</a>
+      <a href="#pricing" data-nav>Pricing</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm nav__cta" href="#waitlist">Get the app</a>
+      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__top container">
+    <a class="brand" href="#top" aria-label="PTP — home">
+      <span class="brand__mark" data-logo></span>
+      <span class="brand__word">PTP<span class="brand__dot">.</span></span>
+    </a>
+    <button class="icon-btn" id="menuClose" type="button" aria-label="Close menu">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu__nav container" aria-label="Mobile">
+    <a href="#features"><span>01</span>Product</a>
+    <a href="#guide"><span>02</span>The guide</a>
+    <a href="#how"><span>03</span>How it works</a>
+    <a href="#demo"><span>04</span>Live demo</a>
+    <a href="#app"><span>05</span>The app</a>
+    <a href="#pricing"><span>06</span>Pricing</a>
+  </nav>
+  <div class="mobile-menu__foot container">
+    <a class="btn btn--primary btn--lg" href="#waitlist">Get the app <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p>Private beta · iOS &amp; Android</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__photo">
+        <img src="assets/img/dest/amalfi.jpg?v=5" alt="" width="900" height="598" fetchpriority="high" decoding="async">
+      </div>
+      <div class="blob blob--violet" data-parallax="0.12"></div>
+      <div class="blob blob--cyan" data-parallax="-0.08"></div>
+      <div class="blob blob--rose" data-parallax="0.05"></div>
+      <canvas id="stars"></canvas>
+      <div class="grid-lines"></div>
+      <svg class="hero__routes" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path class="route route--1" d="M-40 620C220 560 300 300 620 330s420 250 900 120"/>
+        <path class="route route--2" d="M-20 220C260 300 420 120 700 190s380 330 800 250"/>
+        <circle class="route-dot" cx="620" cy="330" r="4"/>
+        <circle class="route-dot" cx="700" cy="190" r="3"/>
+      </svg>
+    </div>
+
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <a class="pill reveal" href="#waitlist">
+          <span class="pill__dot"></span>
+          The travel super-app · Private beta
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+
+        <h1 class="display hero__title">
+          <span class="line"><span>Your own</span></span>
+          <span class="line"><span><em>local guide</em>,</span></span>
+          <span class="line"><span>everywhere.</span></span>
+        </h1>
+
+        <p class="lede reveal" style="--d:2">
+          PTP plans the trip, books the flight, hotel and tickets, then walks you through the city like someone who lives there. Go alone — arrive with a guide.
+        </p>
+
+        <div class="hero__cta reveal" style="--d:3">
+          <a class="btn btn--primary btn--lg magnetic" href="#waitlist">
+            Get the app
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#demo">
+            <span class="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+            See it plan
+          </a>
+        </div>
+
+        <div class="proof reveal" style="--d:4">
+          <div class="proof__avatars" aria-hidden="true">
+            <span class="av av--1">M</span>
+            <span class="av av--2">J</span>
+            <span class="av av--3">A</span>
+            <span class="av av--4">T</span>
+          </div>
+          <p><strong>Early access</strong> · Private beta open
+            <span class="proof__sep" aria-hidden="true"></span>
+            <span class="proof__stars" aria-label="Rated 4.9 out of 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            </span>
+            <span class="proof__score">4.9</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal" style="--d:3">
+        <div class="mock" id="mock">
+          <div class="mock__halo" aria-hidden="true"></div>
+
+          <div class="mock__card">
+            <div class="mock__bar">
+              <span class="mock__logo"><span data-logo></span> PTP</span>
+              <span class="mock__where"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Kyoto, Japan</span>
+              <span class="mock__day">Day 3<em>/7</em></span>
+            </div>
+
+            <div class="mock__scene">
+              <img class="mock__scene-img" src="assets/img/dest/kyoto.jpg?v=5" alt="" width="900" height="600" loading="eager" decoding="async">
+              <span class="mock__scene-tag">Higashiyama · 6:40 PM</span>
+              <span class="mock__scene-badge"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Sunset slot added</span>
+            </div>
+
+            <ul class="mock__list">
+              <li>
+                <time>08:00</time>
+                <div><h4>Fushimi Inari, before the crowds</h4><p>Torii trail · 2h · 18 min by train</p></div>
+                <span class="tag tag--free">Free</span>
+              </li>
+              <li>
+                <time>12:30</time>
+                <div><h4>Nishiki Market lunch</h4><p>Standing bites · 6 stops · 15 min walk</p></div>
+                <span class="tag">$14</span>
+              </li>
+              <li>
+                <time>15:00</time>
+                <div><h4>Tea ceremony, Gion</h4><p>Private, 90 min · booked</p></div>
+                <span class="tag tag--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Held</span>
+              </li>
+            </ul>
+
+            <div class="mock__ai">
+              <span class="mock__ai-ico"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+              <p><strong>Rerouted for rain</strong> — Arashiyama moved to day 5, tea ceremony held.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
