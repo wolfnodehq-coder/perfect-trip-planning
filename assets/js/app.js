@@ -572,6 +572,19 @@
       stat_cities: "thành phố",
       stat_countries: "quốc gia",
       stat_langs: "ngôn ngữ",
+      demo_sunset: "Đã thêm khung giờ hoàng hôn",
+      demo_day1: "Hạ cánh & đông Kyoto",
+      demo_checkin: "Nhận phòng, gửi đồ",
+      demo_nishiki: "Bữa trưa chợ Nishiki",
+      demo_tea: "Trà đạo, Gion",
+      label_free: "Miễn phí",
+      label_held: "Đã giữ",
+      best_mar: "Tốt nhất Tháng 3–5",
+      best_apr: "Tốt nhất Tháng 4–6",
+      best_sep: "Tốt nhất Tháng 9–3",
+      best_oct: "Tốt nhất Tháng 10–4",
+      best_may: "Tốt nhất Tháng 5–9",
+      best_jun: "Tốt nhất Tháng 6–9",
     }
   };
 
